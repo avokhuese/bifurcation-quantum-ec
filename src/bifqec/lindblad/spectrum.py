@@ -37,22 +37,33 @@ def exceptional_point_scan(Ls, param_values, tol: float = 1e-3) -> list[dict]:
     """EMPIRICAL detector, not exact classification.
     Flags a pair i,j when |lambda_i-lambda_j|/max(|lambda_i|,eps) < tol AND the
     2x2 eigenvector condition number exceeds 1/tol.
+
+    The eigenvector test separates an exceptional point (eigenvectors coalesce,
+    condition number -> inf) from an ordinary degeneracy (independent
+    eigenvectors, condition number ~ 1).  It was documented but previously not
+    applied (eigenvectors were discarded), so plain degeneracies were flagged too.
     """
     hits = []
-    prev = None
-    for p, L in zip(param_values, Ls):
-        ev, V = slowest_eigs(L, k=6)["eigenvalues"], None
+    for p, L in zip(param_values, Ls, strict=True):
+        res = slowest_eigs(L, k=6)
+        ev, V = res["eigenvalues"], res["right_eigenvectors"]
         for i in range(len(ev)):
             for j in range(i + 1, len(ev)):
                 denom = max(abs(ev[i]), 1e-12)
-                if abs(ev[i] - ev[j]) / denom < tol:
+                if abs(ev[i] - ev[j]) / denom >= tol:
+                    continue
+                pair = np.stack(
+                    [V[:, i] / np.linalg.norm(V[:, i]), V[:, j] / np.linalg.norm(V[:, j])], axis=1
+                )
+                cond = float(np.linalg.cond(pair))
+                if cond > 1.0 / tol:
                     hits.append(
                         {
                             "param": float(p),
                             "i": i,
                             "j": j,
                             "eigs": [complex(ev[i]), complex(ev[j])],
+                            "eigvec_cond": cond,
                         }
                     )
-        prev = ev
     return hits

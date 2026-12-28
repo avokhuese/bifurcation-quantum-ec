@@ -9,7 +9,6 @@ Hopf-*like*, not a classical Hopf bifurcation of a vector field.
 
 from __future__ import annotations
 
-import numpy as np
 import torch
 from torch import nn
 
@@ -58,23 +57,13 @@ def game_jacobian_eigs(gen, disc, z0, T, eps=1e-5):
     """APPROXIMATE Arnoldi on the simultaneous-gradient Jacobian.
     Returns eigenvalues; complex-pair real-part crossing is the Hopf-like signal.
     """
-    params = list(gen.parameters()) + list(disc.parameters())
-    n = sum(p.numel() for p in params)
-    if n > 5000:
-        return np.array([])  # too large; use a reduced projection
-    J = np.zeros((n, n))
-
-    def loss_vec():
-        fake = gen(z0, T)
-        real = torch.randn_like(fake)
-        return torch.cat([disc(fake).mean().reshape(1), disc(real).mean().reshape(1)])
-
-    base = loss_vec().detach().numpy()
-    for i, p in enumerate(params):
-        for j in range(p.numel()):
-            with torch.no_grad():
-                p.view(-1)[j] += eps
-                pert = loss_vec().detach().numpy()
-                p.view(-1)[j] -= eps
-            J[:, 0] += 0  # placeholder for column construction; see docs/limitations
-    return np.linalg.eigvals(J)
+    # The previous body never filled J (its column update was `J[:, 0] += 0`),
+    # so it always returned the eigenvalues of a zero matrix.  It also
+    # differenced a loss that redrew random "real" samples on every call.  A
+    # correct version needs the simultaneous-gradient field of a defined GAN
+    # loss on fixed batches, and a working generator (HopfGenerator currently
+    # fails for latent != 2).  Fail loudly instead of returning fake output.
+    raise NotImplementedError(
+        "game_jacobian_eigs is not implemented: the previous version returned "
+        "eigenvalues of an all-zero matrix. See docs/limitations.md item 5."
+    )

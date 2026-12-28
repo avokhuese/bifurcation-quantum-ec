@@ -3,9 +3,12 @@
 1. **Lindbladian is linear.** Bifurcations are properties of the mean-field
    flow and of gap closing in the thermodynamic limit — not of the finite-N
    Liouvillian matrix. We keep the two layers separate.
-2. **Exceptional points** are detected with a numerical tolerance (config
-   YAML), not classified exactly. Near-degenerate real eigenvalues can trigger
-   the detector; see `exceptional_point_scan`.
+2. **Exceptional points** are detected with numerical tolerances, not
+   classified exactly: a pair is flagged when its eigenvalues are within a
+   relative `tol` AND its normalised eigenvectors have condition number
+   > 1/tol (coalescence). Ordinary diagonalisable degeneracies are therefore
+   not flagged, but an EP approached more slowly than `tol` resolves can be
+   missed; see `exceptional_point_scan`.
 3. **Cat-qubit saturation.** The Lindbladian model predicts clean exponential
    bit-flip suppression; experiment saturates (~1 ms). This discrepancy is a
    model limitation, not a numerical error, and is reported in
@@ -16,7 +19,8 @@
 5. **Hopf-GAN.** A GAN equilibrium is a saddle of the game Jacobian, not an
    attractor. Complex-pair crossings are Hopf-*like*. The full parameter-space
    Jacobian is intractable at width >~64; we use a reduced projection and label
-   it approximate.
+   it approximate. `game_jacobian_eigs` is not implemented yet (it raises), and
+   `HopfGenerator` fails for latent dimension != 2.
 6. **Quantinuum** parameters are literature-derived, not raw QEC data.
 7. **Confined normal forms in E3 datasets.** The truncated transcritical and
    saddle-node flows diverge to -inf once noise pushes a trajectory past the

@@ -15,7 +15,7 @@ def pitchfork_normal_form(analytic: bool = True) -> dict:
     cubic = sp.expand(f).coeff(z, 3)
     return {
         "form": "dz/dt = mu z - a z^3",
-        "cubic_coeff": -a,
+        "cubic_coeff": cubic,  # from SymPy, == -a
         "supercritical_if_a_positive": True,
         "exact": analytic,
     }

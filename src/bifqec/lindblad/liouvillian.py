@@ -6,6 +6,8 @@ import scipy.sparse as sp
 
 def to_sparse(L) -> sp.csr_matrix:
     """QuTiP Qobj Liouvillian -> scipy CSR (dim^2 x dim^2)."""
+    if sp.issparse(L) or isinstance(L, np.ndarray):
+        return sp.csr_matrix(L)
     data = L.data.as_scipy() if hasattr(L.data, "as_scipy") else L.full()
     return sp.csr_matrix(data)
 
@@ -41,8 +43,9 @@ def check_hermiticity_preservation(L, tol: float = 1e-9) -> dict:
 def parity_sectors(L, nmax: int) -> dict:
     """Z2 photon-parity decomposition: even/odd Fock parity blocks."""
     Ls = to_sparse(L).toarray()
-    d2 = Ls.shape[0]
     d = nmax
+    if Ls.shape[0] != d * d:
+        raise ValueError(f"Liouvillian dim {Ls.shape[0]} != nmax^2 = {d * d}")
     par = np.array([(-1) ** (i % 2) for i in range(d)])  # column-stacking index parity
     idx_even = [i + d * j for i in range(d) for j in range(d) if par[i] * par[j] > 0]
     idx_odd = [i + d * j for i in range(d) for j in range(d) if par[i] * par[j] < 0]

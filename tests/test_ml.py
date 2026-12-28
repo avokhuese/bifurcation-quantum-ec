@@ -1,8 +1,17 @@
 import numpy as np
 import pytest
 
+from bifqec.codes.surface import rotated_memory_circuit
 from bifqec.ml.bif_classifier import early_warning_baseline
-from bifqec.ml.datasets import normal_form_trajectories
+from bifqec.ml.datasets import detector_dataset, normal_form_trajectories
+from bifqec.ml.decoder import (
+    GRUDecoder,
+    binomial_ci,
+    predict_logits,
+    round_index_map,
+    to_rounds,
+    train_decoder,
+)
 
 KINDS = ["pitchfork", "transcritical", "saddle_node", "hopf"]
 
@@ -50,16 +59,6 @@ def test_early_warning_baseline_shape():
 
 
 # --- neural decoder --------------------------------------------------------
-from bifqec.codes.surface import rotated_memory_circuit
-from bifqec.ml.datasets import detector_dataset
-from bifqec.ml.decoder import (
-    GRUDecoder,
-    binomial_ci,
-    predict_logits,
-    round_index_map,
-    to_rounds,
-    train_decoder,
-)
 
 
 def test_round_index_map_covers_every_detector_once():
@@ -112,3 +111,11 @@ def test_binomial_ci():
     lo, hi = binomial_ci(50, 1000)
     assert lo < 0.05 < hi and 0 <= lo and hi <= 1
     assert binomial_ci(0, 100)[0] == pytest.approx(0.0, abs=1e-12)
+
+
+def test_game_jacobian_eigs_fails_loudly():
+    # Regression: it used to return eigenvalues of an all-zero matrix.
+    from bifqec.ml.hopf_gan import game_jacobian_eigs
+
+    with pytest.raises(NotImplementedError):
+        game_jacobian_eigs(None, None, None, 1)
