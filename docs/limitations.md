@@ -19,8 +19,7 @@
 5. **Hopf-GAN.** A GAN equilibrium is a saddle of the game Jacobian, not an
    attractor. Complex-pair crossings are Hopf-*like*. The full parameter-space
    Jacobian is intractable at width >~64; we use a reduced projection and label
-   it approximate. `game_jacobian_eigs` is not implemented yet (it raises), and
-   `HopfGenerator` fails for latent dimension != 2.
+   it approximate. `game_jacobian_eigs` is not implemented yet (it raises).
 6. **Quantinuum** parameters are literature-derived, not raw QEC data.
 7. **Confined normal forms in E3 datasets.** The truncated transcritical and
    saddle-node flows diverge to -inf once noise pushes a trajectory past the

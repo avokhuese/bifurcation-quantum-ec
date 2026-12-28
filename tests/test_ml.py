@@ -119,3 +119,79 @@ def test_game_jacobian_eigs_fails_loudly():
 
     with pytest.raises(NotImplementedError):
         game_jacobian_eigs(None, None, None, 1)
+
+
+# --- Hopf generator ---------------------------------------------------------
+@pytest.mark.parametrize("latent", [1, 2, 4, 8])
+def test_hopf_generator_any_latent(latent):
+    # Regression: failed for every latent size (shape and GRU input mismatches).
+    import torch
+
+    from bifqec.ml.hopf_gan import HopfGenerator
+
+    g = HopfGenerator(latent=latent, hidden=16)
+    x = g(torch.randn(5, latent), 12)
+    assert x.shape == (5, 12, 1) and torch.isfinite(x).all()
+    x.sum().backward()  # trainable end to end
+    assert g.to_osc.weight.grad is not None and g.to_osc.weight.grad.abs().sum() > 0
+
+
+@pytest.mark.parametrize("mu", [0.1, 0.0, -0.05])
+def test_hopf_oscillator_matches_exact_solution(mu):
+    # Closed form of r' = mu r - r^3: r^2(t) = r0^2 E / (1 + r0^2 (E-1)/mu),
+    # E = exp(2 mu t); angle advances by omega t.  Euler missed both.
+    import math
+
+    import torch
+
+    from bifqec.ml.hopf_gan import HopfGenerator
+
+    torch.manual_seed(0)
+    g = HopfGenerator(latent=3, mu=mu, omega=1.3, dt=0.05).double()
+    z0 = torch.randn(6, 3, dtype=torch.float64)
+    w0 = g.to_osc(z0).detach()
+    T = 400
+    w = g.oscillator(z0, T).detach()[:, -1]
+    t = T * g.dt
+    r0sq = (w0**2).sum(1)
+    E = math.exp(2 * mu * t)
+    c = (E - 1) / mu if mu != 0 else 2 * t
+    r_exact = torch.sqrt(r0sq * E / (1 + r0sq * c))
+    assert torch.allclose(w.norm(dim=1), r_exact, rtol=1e-10)
+    dtheta = torch.atan2(w[:, 1], w[:, 0]) - torch.atan2(w0[:, 1], w0[:, 0])
+    wrapped = torch.remainder(dtheta - 1.3 * t + math.pi, 2 * math.pi) - math.pi
+    assert torch.allclose(wrapped, torch.zeros_like(wrapped), atol=1e-9)
+
+
+def test_hopf_limit_cycle_radius_and_no_spurious_cycle():
+    import math
+
+    import torch
+
+    from bifqec.ml.hopf_gan import HopfGenerator
+
+    torch.manual_seed(0)
+    r = HopfGenerator(latent=4, mu=0.1).oscillator(torch.randn(16, 4), 4000)[:, -1].norm(dim=1)
+    assert torch.allclose(r, torch.full_like(r, 0.1**0.5), atol=1e-4)
+    # mu slightly below 0: Euler (dt=0.05, omega=1) sustained a spurious cycle
+    # of r ~ 0.12.  The exact flow decays: from t = 200 to t = 400 the radius
+    # shrinks by sqrt(E / (1 + r^2 (E-1)/mu)), E = exp(2 mu t) (~ exp(-2)).
+    mu, t = -0.01, 200.0
+    g = HopfGenerator(latent=4, mu=mu).double()  # float64: 8000 steps of round-off
+    traj = g.oscillator(torch.randn(16, 4, dtype=torch.float64), 8000).detach()
+    r200, r400 = traj[:, 3999].norm(dim=1), traj[:, -1].norm(dim=1)
+    E = math.exp(2 * mu * t)
+    expected = torch.sqrt(E / (1 + r200**2 * (E - 1) / mu))
+    assert torch.allclose(r400 / r200, expected, rtol=1e-9)
+    assert r400.max() < 0.02  # far below Euler's spurious r ~ 0.12
+
+
+def test_hopf_generator_rejects_bad_latent():
+    import torch
+
+    from bifqec.ml.hopf_gan import HopfGenerator
+
+    with pytest.raises(ValueError):
+        HopfGenerator(latent=0)
+    with pytest.raises(ValueError):
+        HopfGenerator(latent=4)(torch.randn(2, 3), 5)
