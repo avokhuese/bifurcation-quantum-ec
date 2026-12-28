@@ -11,17 +11,14 @@ from .io import save_json
 def _kwh(x):
     if x is None:
         return None
-    try:
+    # codecarbon Energy (.kWh), pint Quantity (.to), or a plain number
+    if hasattr(x, "kWh"):
         return float(x.kWh)
-    except Exception:
-        pass
-    try:
+    if hasattr(x, "to"):
         return float(x.to("kWh").magnitude)
-    except Exception:
-        pass
     try:
         return float(x)
-    except Exception:
+    except (TypeError, ValueError):
         return None
 
 

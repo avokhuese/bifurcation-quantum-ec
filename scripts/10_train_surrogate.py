@@ -4,6 +4,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "src"))
 import numpy as np
+import torch
 
 from bifqec.analysis.unfolding import fit_unfolding
 from bifqec.ml.threshold_surrogate import MLPEnsemble, train_surrogate
@@ -20,7 +21,7 @@ def main():
     y = 0.008 + 0.002 * X[:, 0] - 0.001 * X[:, 1] + 0.0005 * X[:, 2] + rng.normal(0, 1e-4, 200)
     model = MLPEnsemble()
     train_surrogate(model, X[:160], y[:160], epochs=50 if a.profile == "smoke" else 400)
-    mu, sig = model(__import__("torch").tensor(X[160:], dtype=__import__("torch").float32))
+    mu, _sigma = model(torch.tensor(X[160:], dtype=torch.float32))
     unfolded = fit_unfolding(X[160:], y[160:])
     save_json(
         {

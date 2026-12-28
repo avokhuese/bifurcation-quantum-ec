@@ -9,7 +9,8 @@ from bifqec.utils.io import ROOT
 def main():
     rows = []
     for f in sorted((ROOT / "results" / "tables").glob("*.json")):
-        d = json.load(open(f))
+        with open(f) as fh:
+            d = json.load(fh)
         rows.append((f.name, _summarise(d)))
     table = "| result file | key numbers |\n|---|---|\n" + "\n".join(
         f"| `{n}` | {s} |" for n, s in rows

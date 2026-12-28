@@ -10,8 +10,6 @@ import math
 import pathlib
 import sys
 
-import yaml
-
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "src"))
 import numpy as np
 import pymatching
@@ -29,33 +27,33 @@ from bifqec.ml.decoder import (
     train_decoder,
 )
 from bifqec.utils.energy import track_run
-from bifqec.utils.io import results_path, save_json
+from bifqec.utils.io import load_config, results_path, save_json
 from bifqec.utils.metadata import build_metadata
 from bifqec.utils.seeding import seed_all
 
 DEFAULTS = {
-    "smoke": dict(
-        distance=3,
-        rounds=3,
-        p=0.01,
-        seeds=[0],
-        train_shots=50_000,
-        val_shots=10_000,
-        test_shots=50_000,
-        epochs=10,
-        hidden=64,
-    ),
-    "full": dict(
-        distance=3,
-        rounds=3,
-        p=0.01,
-        seeds=[0, 1, 2],
-        train_shots=500_000,
-        val_shots=50_000,
-        test_shots=200_000,
-        epochs=40,
-        hidden=128,
-    ),
+    "smoke": {
+        "distance": 3,
+        "rounds": 3,
+        "p": 0.01,
+        "seeds": [0],
+        "train_shots": 50_000,
+        "val_shots": 10_000,
+        "test_shots": 50_000,
+        "epochs": 10,
+        "hidden": 64,
+    },
+    "full": {
+        "distance": 3,
+        "rounds": 3,
+        "p": 0.01,
+        "seeds": [0, 1, 2],
+        "train_shots": 500_000,
+        "val_shots": 50_000,
+        "test_shots": 200_000,
+        "epochs": 40,
+        "hidden": 128,
+    },
 }
 
 
@@ -68,9 +66,7 @@ def main():
     ap.add_argument("--profile", default="smoke")
     a = ap.parse_args()
     cfg = dict(DEFAULTS[a.profile])
-    base = yaml.safe_load(
-        open(pathlib.Path(__file__).parents[1] / f"configs/{a.profile}/base.yaml")
-    )
+    base = load_config(a.profile)
     cfg.update((base.get("ml") or {}).get("decoder") or {})
     dev = "cuda" if torch.cuda.is_available() else "cpu"
 

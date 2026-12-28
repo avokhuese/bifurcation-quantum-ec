@@ -17,7 +17,7 @@ from bifqec.utils.io import results_path, save_json
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", default="smoke")
-    a = ap.parse_args()
+    ap.parse_args()  # --profile accepted for a uniform CLI; this script has one setting
     nf = pitchfork_normal_form()
     mus = np.linspace(0, 1, 101)
     amps = [pitchfork_amplitude(m, 1.0) for m in mus]

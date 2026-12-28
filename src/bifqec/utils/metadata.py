@@ -9,8 +9,10 @@ from importlib.metadata import PackageNotFoundError, version
 
 def git_hash() -> str:
     try:
-        return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    except Exception:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):  # no git, or not a repo
         return "unknown"
 
 

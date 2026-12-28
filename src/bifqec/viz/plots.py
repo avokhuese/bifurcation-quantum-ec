@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 
 import matplotlib
 
@@ -66,7 +67,7 @@ def plot_threshold():
         )
     fit = d.get("fit") or {}
     pc = fit.get("p_c")
-    if pc is not None and pc == pc and fit.get("converged", True):
+    if pc is not None and not math.isnan(pc) and fit.get("converged", True):
         ax.axvline(pc, ls="--", color="k", label=f"$p_c$={pc:.4f}")
         ci = fit.get("p_c_ci")
         if ci and len(ci) == 2 and all(c is not None for c in ci):
@@ -91,7 +92,7 @@ def plot_threshold():
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="render all available figures")
-    args = ap.parse_args(argv)
+    ap.parse_args(argv)  # --all is the only mode; kept for the Makefile
     plot_spectral_gap()
     plot_threshold()
 

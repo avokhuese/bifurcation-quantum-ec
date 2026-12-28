@@ -10,7 +10,7 @@ from bifqec.utils.io import results_path, save_json
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", default="smoke")
-    a = ap.parse_args()
+    ap.parse_args()  # --profile accepted for a uniform CLI; this script has one setting
     out = {}
     for kind in ["pitchfork", "transcritical", "saddle_node", "hopf"]:
         x = normal_form_trajectories(kind, n=50, T=200, mu=0.1, noise=0.02, seed=0)

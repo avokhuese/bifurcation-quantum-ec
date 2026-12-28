@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import pathlib
@@ -33,15 +34,11 @@ def _default(o):
         return o.tolist()
     # codecarbon.core.units.Energy and any pint.Quantity
     if hasattr(o, "kWh"):
-        try:
+        with contextlib.suppress(TypeError, ValueError):
             return float(o.kWh)
-        except Exception:
-            pass
     if hasattr(o, "magnitude"):
-        try:
+        with contextlib.suppress(TypeError, ValueError):
             return float(o.magnitude)
-        except Exception:
-            pass
     try:
         return float(o)
     except (TypeError, ValueError):
@@ -55,6 +52,14 @@ def sha256(path: pathlib.Path | str) -> str:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def load_config(profile: str) -> dict:
+    """Parsed ``configs/<profile>/base.yaml``."""
+    import yaml
+
+    with open(ROOT / "configs" / profile / "base.yaml") as f:
+        return yaml.safe_load(f)
 
 
 def results_path(*parts: str) -> pathlib.Path:

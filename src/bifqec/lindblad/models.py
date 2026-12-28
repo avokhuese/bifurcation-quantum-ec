@@ -63,7 +63,6 @@ def spin_ring_liouvillian(N: int, p_bit: float = 0.05, rate: float = 1.0) -> qt.
     if N > 8:
         raise ValueError("exact ring only for N<=8")
     sx = [qt.sigmax() for _ in range(N)]
-    sm = [qt.sigmam() for _ in range(N)]
 
     def op(i, o):
         return qt.tensor([o if j == i else qt.qeye(2) for j in range(N)])

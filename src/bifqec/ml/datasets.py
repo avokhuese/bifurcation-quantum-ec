@@ -5,7 +5,6 @@ import stim
 
 
 def detector_dataset(circuit: stim.Circuit, shots: int, seed: int = 0):
-    dem = circuit.detector_error_model(decompose_errors=True)
     sampler = circuit.compile_detector_sampler(seed=seed)
     det, obs = sampler.sample(shots, separate_observables=True)
     return det.astype(np.float32), obs.astype(np.float32)

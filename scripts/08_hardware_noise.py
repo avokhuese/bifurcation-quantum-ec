@@ -10,7 +10,7 @@ from bifqec.utils.io import results_path, save_json
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", default="smoke")
-    a = ap.parse_args()
+    ap.parse_args()  # --profile accepted for a uniform CLI; this script has one setting
     out = {
         "anchors": ANCHORS,
         "willow": {

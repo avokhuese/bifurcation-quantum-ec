@@ -2,15 +2,13 @@ import argparse
 import pathlib
 import sys
 
-import yaml
-
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "src"))
 import sinter
 
 from bifqec.analysis.threshold_fit import curve_crossing, finite_size_collapse
 from bifqec.codes.surface import rotated_memory_circuit
 from bifqec.utils.energy import track_run
-from bifqec.utils.io import results_path, save_json
+from bifqec.utils.io import load_config, results_path, save_json
 from bifqec.utils.metadata import build_metadata
 
 
@@ -18,7 +16,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", default="smoke")
     a = ap.parse_args()
-    cfg = yaml.safe_load(open(pathlib.Path(__file__).parents[1] / f"configs/{a.profile}/base.yaml"))
+    cfg = load_config(a.profile)
     ds = cfg["codes"]["distances"]
     ps = cfg["codes"]["p_grid"]
     shots = cfg["codes"]["shots"]

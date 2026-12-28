@@ -17,6 +17,8 @@ near p_c, which is why the fit is now windowed.
 
 from __future__ import annotations
 
+from itertools import pairwise
+
 import numpy as np
 from scipy.optimize import least_squares
 
@@ -54,7 +56,7 @@ def pairwise_crossings(ps, ds, lers):
     dist = sorted(set(ds.tolist()))
     lab = lambda v: str(int(v)) if float(v).is_integer() else str(v)
     out = {}
-    for d1, d2 in zip(dist[:-1], dist[1:]):
+    for d1, d2 in pairwise(dist):
         m1, m2 = ds == d1, ds == d2
         common = sorted(set(ps[m1]) & set(ps[m2]))
         if len(common) < 2:
