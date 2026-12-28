@@ -28,3 +28,10 @@
    At mu = 0.1, noise 0.02, 66% of transcritical trajectories end there, which a
    classifier can learn as a class signature; it comes from the confinement, not
    from the normal form.
+8. **Leakage model.** Leakage is Pauli-twirled (a leaked qubit scrambles its
+   gate partners with uniform Paulis), not simulated as a three-level system;
+   leakage transport between qubits is not modelled; the decoder ignores
+   leakage (no heralding or erasure-aware decoding, which would raise the
+   thresholds). Thresholds in `leakage_threshold.json` use d <= 7; for strong
+   leakage without LRUs the d3-d5 and d5-d7 crossings drift downward, so p_c may
+   fall further at larger d.

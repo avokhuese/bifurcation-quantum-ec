@@ -1,0 +1,4048 @@
+{
+  "model": {
+    "p_seep": 0.1,
+    "reset_removes_leakage": true,
+    "p_leak": "ratio * p, per qubit per two-qubit gate",
+    "decoder": "leakage-unaware MWPM",
+    "rounds": "d"
+  },
+  "curves": [
+    {
+      "ratio": 0.0,
+      "data_lru": false,
+      "fit": {
+        "p_c": 0.007634190958808754,
+        "nu": 1.3783656074527175,
+        "p_c_ci": [
+          0.007547719151670614,
+          0.007747299865091002
+        ],
+        "nu_ci": [
+          1.3084175652522048,
+          1.4463921542800766
+        ],
+        "n_boot_ok": 200,
+        "converged": true,
+        "chi2_red": 2.8464014008734964,
+        "n_points": 21,
+        "p_window": [
+          0.004,
+          0.01
+        ],
+        "p0": 0.007903898112543273,
+        "crossings": {
+          "3-5": 0.007391964496723187,
+          "5-7": 0.00841583172836336
+        },
+        "weights": "binomial",
+        "approx": "single-parameter scaling, quadratic F, windowed"
+      },
+      "points": [
+        {
+          "d": 3,
+          "p": 0.002,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 201,
+          "shots": 100000,
+          "ler": 0.00201,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.003,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 459,
+          "shots": 100000,
+          "ler": 0.00459,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.004,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 791,
+          "shots": 100000,
+          "ler": 0.00791,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.005,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 1170,
+          "shots": 100000,
+          "ler": 0.0117,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.006,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 1713,
+          "shots": 100000,
+          "ler": 0.01713,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.007,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 2215,
+          "shots": 100000,
+          "ler": 0.02215,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.008,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 2881,
+          "shots": 100000,
+          "ler": 0.02881,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.009,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 3628,
+          "shots": 100000,
+          "ler": 0.03628,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.01,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 4291,
+          "shots": 100000,
+          "ler": 0.04291,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.012,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 5909,
+          "shots": 100000,
+          "ler": 0.05909,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.002,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 45,
+          "shots": 100000,
+          "ler": 0.00045,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.003,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 169,
+          "shots": 100000,
+          "ler": 0.00169,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.004,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 416,
+          "shots": 100000,
+          "ler": 0.00416,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.005,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 790,
+          "shots": 100000,
+          "ler": 0.0079,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.006,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 1391,
+          "shots": 100000,
+          "ler": 0.01391,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.007,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 2108,
+          "shots": 100000,
+          "ler": 0.02108,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.008,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 3111,
+          "shots": 100000,
+          "ler": 0.03111,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.009,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 4216,
+          "shots": 100000,
+          "ler": 0.04216,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.01,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 5485,
+          "shots": 100000,
+          "ler": 0.05485,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.012,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 8583,
+          "shots": 100000,
+          "ler": 0.08583,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.002,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 14,
+          "shots": 100000,
+          "ler": 0.00014,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.003,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 89,
+          "shots": 100000,
+          "ler": 0.00089,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.004,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 191,
+          "shots": 100000,
+          "ler": 0.00191,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.005,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 529,
+          "shots": 100000,
+          "ler": 0.00529,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.006,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 996,
+          "shots": 100000,
+          "ler": 0.00996,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.007,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 1852,
+          "shots": 100000,
+          "ler": 0.01852,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.008,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 2932,
+          "shots": 100000,
+          "ler": 0.02932,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.009,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 4582,
+          "shots": 100000,
+          "ler": 0.04582,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.01,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 6393,
+          "shots": 100000,
+          "ler": 0.06393,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.012,
+          "ratio": 0.0,
+          "data_lru": false,
+          "errors": 11496,
+          "shots": 100000,
+          "ler": 0.11496,
+          "params": {
+            "p_leak": 0.0,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0,
+          "leak_events_per_shot": 0.0,
+          "frac_qubits_leaked_at_end": 0.0
+        }
+      ]
+    },
+    {
+      "ratio": 0.05,
+      "data_lru": false,
+      "fit": {
+        "p_c": 0.0059072730271848275,
+        "nu": 1.2728191745288113,
+        "p_c_ci": [
+          0.005782047177927605,
+          0.006010878915185241
+        ],
+        "nu_ci": [
+          1.2050544301003074,
+          1.3623839944003386
+        ],
+        "n_boot_ok": 200,
+        "converged": true,
+        "chi2_red": 2.6639617576180523,
+        "n_points": 18,
+        "p_window": [
+          0.004,
+          0.009
+        ],
+        "p0": 0.006106088805552259,
+        "crossings": {
+          "3-5": 0.005823274767134755,
+          "5-7": 0.006388902843969765
+        },
+        "weights": "binomial",
+        "approx": "single-parameter scaling, quadratic F, windowed"
+      },
+      "points": [
+        {
+          "d": 3,
+          "p": 0.002,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 266,
+          "shots": 100000,
+          "ler": 0.00266,
+          "params": {
+            "p_leak": 0.0001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.01503,
+          "leak_events_per_shot": 0.01515,
+          "frac_qubits_leaked_at_end": 0.00020884615384615386
+        },
+        {
+          "d": 3,
+          "p": 0.003,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 554,
+          "shots": 100000,
+          "ler": 0.00554,
+          "params": {
+            "p_leak": 0.00015000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.02152,
+          "leak_events_per_shot": 0.02174,
+          "frac_qubits_leaked_at_end": 0.0003176923076923077
+        },
+        {
+          "d": 3,
+          "p": 0.004,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 908,
+          "shots": 100000,
+          "ler": 0.00908,
+          "params": {
+            "p_leak": 0.0002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0281,
+          "leak_events_per_shot": 0.02844,
+          "frac_qubits_leaked_at_end": 0.0004073076923076923
+        },
+        {
+          "d": 3,
+          "p": 0.005,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 1475,
+          "shots": 100000,
+          "ler": 0.01475,
+          "params": {
+            "p_leak": 0.00025,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.03613,
+          "leak_events_per_shot": 0.03677,
+          "frac_qubits_leaked_at_end": 0.000525
+        },
+        {
+          "d": 3,
+          "p": 0.006,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 2035,
+          "shots": 100000,
+          "ler": 0.02035,
+          "params": {
+            "p_leak": 0.00030000000000000003,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.04201,
+          "leak_events_per_shot": 0.04274,
+          "frac_qubits_leaked_at_end": 0.0005730769230769231
+        },
+        {
+          "d": 3,
+          "p": 0.007,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 2697,
+          "shots": 100000,
+          "ler": 0.02697,
+          "params": {
+            "p_leak": 0.00035000000000000005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.04925,
+          "leak_events_per_shot": 0.05058,
+          "frac_qubits_leaked_at_end": 0.0006946153846153846
+        },
+        {
+          "d": 3,
+          "p": 0.008,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 3258,
+          "shots": 100000,
+          "ler": 0.03258,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.05628,
+          "leak_events_per_shot": 0.05774,
+          "frac_qubits_leaked_at_end": 0.0008107692307692307
+        },
+        {
+          "d": 3,
+          "p": 0.009,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 4105,
+          "shots": 100000,
+          "ler": 0.04105,
+          "params": {
+            "p_leak": 0.00045,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.06196,
+          "leak_events_per_shot": 0.064,
+          "frac_qubits_leaked_at_end": 0.0008923076923076922
+        },
+        {
+          "d": 3,
+          "p": 0.01,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 4902,
+          "shots": 100000,
+          "ler": 0.04902,
+          "params": {
+            "p_leak": 0.0005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.0696,
+          "leak_events_per_shot": 0.07217,
+          "frac_qubits_leaked_at_end": 0.0010007692307692309
+        },
+        {
+          "d": 3,
+          "p": 0.012,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 6709,
+          "shots": 100000,
+          "ler": 0.06709,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.08444,
+          "leak_events_per_shot": 0.0879,
+          "frac_qubits_leaked_at_end": 0.0012323076923076923
+        },
+        {
+          "d": 5,
+          "p": 0.002,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 104,
+          "shots": 100000,
+          "ler": 0.00104,
+          "params": {
+            "p_leak": 0.0001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.07621,
+          "leak_events_per_shot": 0.07947000000000001,
+          "frac_qubits_leaked_at_end": 0.00040703125
+        },
+        {
+          "d": 5,
+          "p": 0.003,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 299,
+          "shots": 100000,
+          "ler": 0.00299,
+          "params": {
+            "p_leak": 0.00015000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.11387,
+          "leak_events_per_shot": 0.12052,
+          "frac_qubits_leaked_at_end": 0.0006135937500000001
+        },
+        {
+          "d": 5,
+          "p": 0.004,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 704,
+          "shots": 100000,
+          "ler": 0.00704,
+          "params": {
+            "p_leak": 0.0002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.14855,
+          "leak_events_per_shot": 0.16046999999999997,
+          "frac_qubits_leaked_at_end": 0.000843125
+        },
+        {
+          "d": 5,
+          "p": 0.005,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 1219,
+          "shots": 100000,
+          "ler": 0.01219,
+          "params": {
+            "p_leak": 0.00025,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.18259,
+          "leak_events_per_shot": 0.20102,
+          "frac_qubits_leaked_at_end": 0.00105234375
+        },
+        {
+          "d": 5,
+          "p": 0.006,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 2120,
+          "shots": 100000,
+          "ler": 0.0212,
+          "params": {
+            "p_leak": 0.00030000000000000003,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.215,
+          "leak_events_per_shot": 0.24247,
+          "frac_qubits_leaked_at_end": 0.00125546875
+        },
+        {
+          "d": 5,
+          "p": 0.007,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 3045,
+          "shots": 100000,
+          "ler": 0.03045,
+          "params": {
+            "p_leak": 0.00035000000000000005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.24333,
+          "leak_events_per_shot": 0.27825,
+          "frac_qubits_leaked_at_end": 0.00143875
+        },
+        {
+          "d": 5,
+          "p": 0.008,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 4153,
+          "shots": 100000,
+          "ler": 0.04153,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.27599,
+          "leak_events_per_shot": 0.32098,
+          "frac_qubits_leaked_at_end": 0.001675
+        },
+        {
+          "d": 5,
+          "p": 0.009,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 5680,
+          "shots": 100000,
+          "ler": 0.0568,
+          "params": {
+            "p_leak": 0.00045,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.30203,
+          "leak_events_per_shot": 0.35949,
+          "frac_qubits_leaked_at_end": 0.00185078125
+        },
+        {
+          "d": 5,
+          "p": 0.01,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 7295,
+          "shots": 100000,
+          "ler": 0.07295,
+          "params": {
+            "p_leak": 0.0005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.32946,
+          "leak_events_per_shot": 0.39976,
+          "frac_qubits_leaked_at_end": 0.00206765625
+        },
+        {
+          "d": 5,
+          "p": 0.012,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 10985,
+          "shots": 100000,
+          "ler": 0.10985,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.38041,
+          "leak_events_per_shot": 0.47767,
+          "frac_qubits_leaked_at_end": 0.002434375
+        },
+        {
+          "d": 7,
+          "p": 0.002,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 47,
+          "shots": 100000,
+          "ler": 0.00047,
+          "params": {
+            "p_leak": 0.0001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.20885,
+          "leak_events_per_shot": 0.2339,
+          "frac_qubits_leaked_at_end": 0.0005972881355932203
+        },
+        {
+          "d": 7,
+          "p": 0.003,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 167,
+          "shots": 100000,
+          "ler": 0.00167,
+          "params": {
+            "p_leak": 0.00015000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.29633,
+          "leak_events_per_shot": 0.35169,
+          "frac_qubits_leaked_at_end": 0.0009059322033898304
+        },
+        {
+          "d": 7,
+          "p": 0.004,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 492,
+          "shots": 100000,
+          "ler": 0.00492,
+          "params": {
+            "p_leak": 0.0002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.37456,
+          "leak_events_per_shot": 0.46911,
+          "frac_qubits_leaked_at_end": 0.0012033898305084745
+        },
+        {
+          "d": 7,
+          "p": 0.005,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 1023,
+          "shots": 100000,
+          "ler": 0.01023,
+          "params": {
+            "p_leak": 0.00025,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.44331,
+          "leak_events_per_shot": 0.58517,
+          "frac_qubits_leaked_at_end": 0.0014868644067796612
+        },
+        {
+          "d": 7,
+          "p": 0.006,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 1986,
+          "shots": 100000,
+          "ler": 0.01986,
+          "params": {
+            "p_leak": 0.00030000000000000003,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.50599,
+          "leak_events_per_shot": 0.7057,
+          "frac_qubits_leaked_at_end": 0.0018127966101694915
+        },
+        {
+          "d": 7,
+          "p": 0.007,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 3374,
+          "shots": 100000,
+          "ler": 0.03374,
+          "params": {
+            "p_leak": 0.00035000000000000005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.56097,
+          "leak_events_per_shot": 0.82331,
+          "frac_qubits_leaked_at_end": 0.002078813559322034
+        },
+        {
+          "d": 7,
+          "p": 0.008,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 5001,
+          "shots": 100000,
+          "ler": 0.05001,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.61171,
+          "leak_events_per_shot": 0.94034,
+          "frac_qubits_leaked_at_end": 0.0023934745762711866
+        },
+        {
+          "d": 7,
+          "p": 0.009,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 7276,
+          "shots": 100000,
+          "ler": 0.07276,
+          "params": {
+            "p_leak": 0.00045,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.65445,
+          "leak_events_per_shot": 1.05818,
+          "frac_qubits_leaked_at_end": 0.002692542372881356
+        },
+        {
+          "d": 7,
+          "p": 0.01,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 9832,
+          "shots": 100000,
+          "ler": 0.09832,
+          "params": {
+            "p_leak": 0.0005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.69258,
+          "leak_events_per_shot": 1.17443,
+          "frac_qubits_leaked_at_end": 0.0029945762711864406
+        },
+        {
+          "d": 7,
+          "p": 0.012,
+          "ratio": 0.05,
+          "data_lru": false,
+          "errors": 15915,
+          "shots": 100000,
+          "ler": 0.15915,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.75702,
+          "leak_events_per_shot": 1.40741,
+          "frac_qubits_leaked_at_end": 0.003583898305084746
+        }
+      ]
+    },
+    {
+      "ratio": 0.05,
+      "data_lru": true,
+      "fit": {
+        "p_c": 0.006858461916698321,
+        "nu": 1.2506196185364638,
+        "p_c_ci": [
+          0.006764665444024194,
+          0.006943302544901942
+        ],
+        "nu_ci": [
+          1.192534280632084,
+          1.3133724658916532
+        ],
+        "n_boot_ok": 200,
+        "converged": true,
+        "chi2_red": 3.452720236329114,
+        "n_points": 21,
+        "p_window": [
+          0.004,
+          0.01
+        ],
+        "p0": 0.007054349649409835,
+        "crossings": {
+          "3-5": 0.0068437017299742145,
+          "5-7": 0.007264997568845456
+        },
+        "weights": "binomial",
+        "approx": "single-parameter scaling, quadratic F, windowed"
+      },
+      "points": [
+        {
+          "d": 3,
+          "p": 0.002,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 301,
+          "shots": 100000,
+          "ler": 0.00301,
+          "params": {
+            "p_leak": 0.0001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.01406,
+          "leak_events_per_shot": 0.01414,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.003,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 570,
+          "shots": 100000,
+          "ler": 0.0057,
+          "params": {
+            "p_leak": 0.00015000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.02121,
+          "leak_events_per_shot": 0.02155,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.004,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 896,
+          "shots": 100000,
+          "ler": 0.00896,
+          "params": {
+            "p_leak": 0.0002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.02911,
+          "leak_events_per_shot": 0.02946,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.005,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 1417,
+          "shots": 100000,
+          "ler": 0.01417,
+          "params": {
+            "p_leak": 0.00025,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.03548,
+          "leak_events_per_shot": 0.0362,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.006,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 2076,
+          "shots": 100000,
+          "ler": 0.02076,
+          "params": {
+            "p_leak": 0.00030000000000000003,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.04181,
+          "leak_events_per_shot": 0.04264,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.007,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 2610,
+          "shots": 100000,
+          "ler": 0.0261,
+          "params": {
+            "p_leak": 0.00035000000000000005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.04884,
+          "leak_events_per_shot": 0.05005,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.008,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 3333,
+          "shots": 100000,
+          "ler": 0.03333,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.05627,
+          "leak_events_per_shot": 0.0581,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.009,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 4106,
+          "shots": 100000,
+          "ler": 0.04106,
+          "params": {
+            "p_leak": 0.00045,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.06383,
+          "leak_events_per_shot": 0.06584,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.01,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 4831,
+          "shots": 100000,
+          "ler": 0.04831,
+          "params": {
+            "p_leak": 0.0005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.06858,
+          "leak_events_per_shot": 0.07105,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.012,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 6597,
+          "shots": 100000,
+          "ler": 0.06597,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.0829,
+          "leak_events_per_shot": 0.08615,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.002,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 76,
+          "shots": 100000,
+          "ler": 0.00076,
+          "params": {
+            "p_leak": 0.0001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.07687,
+          "leak_events_per_shot": 0.07999,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.003,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 242,
+          "shots": 100000,
+          "ler": 0.00242,
+          "params": {
+            "p_leak": 0.00015000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.1128,
+          "leak_events_per_shot": 0.11976,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.004,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 617,
+          "shots": 100000,
+          "ler": 0.00617,
+          "params": {
+            "p_leak": 0.0002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.14637,
+          "leak_events_per_shot": 0.15804,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.005,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 1083,
+          "shots": 100000,
+          "ler": 0.01083,
+          "params": {
+            "p_leak": 0.00025,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.18283,
+          "leak_events_per_shot": 0.20194,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.006,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 1796,
+          "shots": 100000,
+          "ler": 0.01796,
+          "params": {
+            "p_leak": 0.00030000000000000003,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.21149,
+          "leak_events_per_shot": 0.23737,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.007,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 2681,
+          "shots": 100000,
+          "ler": 0.02681,
+          "params": {
+            "p_leak": 0.00035000000000000005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.24551,
+          "leak_events_per_shot": 0.28235,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.008,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 3830,
+          "shots": 100000,
+          "ler": 0.0383,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.27436,
+          "leak_events_per_shot": 0.31849,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.009,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 5303,
+          "shots": 100000,
+          "ler": 0.05303,
+          "params": {
+            "p_leak": 0.00045,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.29984,
+          "leak_events_per_shot": 0.3562,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.01,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 6632,
+          "shots": 100000,
+          "ler": 0.06632,
+          "params": {
+            "p_leak": 0.0005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.3313,
+          "leak_events_per_shot": 0.40196,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.012,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 10345,
+          "shots": 100000,
+          "ler": 0.10345,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.37974,
+          "leak_events_per_shot": 0.47672,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.002,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 25,
+          "shots": 100000,
+          "ler": 0.00025,
+          "params": {
+            "p_leak": 0.0001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.21056,
+          "leak_events_per_shot": 0.23553,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.003,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 102,
+          "shots": 100000,
+          "ler": 0.00102,
+          "params": {
+            "p_leak": 0.00015000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.29938,
+          "leak_events_per_shot": 0.35595,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.004,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 345,
+          "shots": 100000,
+          "ler": 0.00345,
+          "params": {
+            "p_leak": 0.0002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.37609,
+          "leak_events_per_shot": 0.47042,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.005,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 720,
+          "shots": 100000,
+          "ler": 0.0072,
+          "params": {
+            "p_leak": 0.00025,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.44307,
+          "leak_events_per_shot": 0.58585,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.006,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 1482,
+          "shots": 100000,
+          "ler": 0.01482,
+          "params": {
+            "p_leak": 0.00030000000000000003,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.50812,
+          "leak_events_per_shot": 0.70758,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.007,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 2605,
+          "shots": 100000,
+          "ler": 0.02605,
+          "params": {
+            "p_leak": 0.00035000000000000005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.56148,
+          "leak_events_per_shot": 0.82128,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.008,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 4148,
+          "shots": 100000,
+          "ler": 0.04148,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.60663,
+          "leak_events_per_shot": 0.9339,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.009,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 6066,
+          "shots": 100000,
+          "ler": 0.06066,
+          "params": {
+            "p_leak": 0.00045,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.65089,
+          "leak_events_per_shot": 1.05681,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.01,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 8429,
+          "shots": 100000,
+          "ler": 0.08429,
+          "params": {
+            "p_leak": 0.0005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.69115,
+          "leak_events_per_shot": 1.17186,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.012,
+          "ratio": 0.05,
+          "data_lru": true,
+          "errors": 14195,
+          "shots": 100000,
+          "ler": 0.14195,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.75644,
+          "leak_events_per_shot": 1.4119,
+          "frac_qubits_leaked_at_end": 0.0
+        }
+      ]
+    },
+    {
+      "ratio": 0.1,
+      "data_lru": false,
+      "fit": {
+        "p_c": 0.0050073691729845505,
+        "nu": 1.3211303302754043,
+        "p_c_ci": [
+          0.004890682168338572,
+          0.005105911908890156
+        ],
+        "nu_ci": [
+          1.2285076758140452,
+          1.4394941848174365
+        ],
+        "n_boot_ok": 200,
+        "converged": true,
+        "chi2_red": 1.4382966576733849,
+        "n_points": 15,
+        "p_window": [
+          0.003,
+          0.007
+        ],
+        "p0": 0.005181614023512189,
+        "crossings": {
+          "3-5": 0.00501883722919631,
+          "5-7": 0.0053443908178280675
+        },
+        "weights": "binomial",
+        "approx": "single-parameter scaling, quadratic F, windowed"
+      },
+      "points": [
+        {
+          "d": 3,
+          "p": 0.002,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 348,
+          "shots": 100000,
+          "ler": 0.00348,
+          "params": {
+            "p_leak": 0.0002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.02875,
+          "leak_events_per_shot": 0.02911,
+          "frac_qubits_leaked_at_end": 0.0004007692307692308
+        },
+        {
+          "d": 3,
+          "p": 0.003,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 732,
+          "shots": 100000,
+          "ler": 0.00732,
+          "params": {
+            "p_leak": 0.00030000000000000003,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.04205,
+          "leak_events_per_shot": 0.04319,
+          "frac_qubits_leaked_at_end": 0.0006030769230769231
+        },
+        {
+          "d": 3,
+          "p": 0.004,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 1227,
+          "shots": 100000,
+          "ler": 0.01227,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.05601,
+          "leak_events_per_shot": 0.05761,
+          "frac_qubits_leaked_at_end": 0.0008215384615384615
+        },
+        {
+          "d": 3,
+          "p": 0.005,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 1785,
+          "shots": 100000,
+          "ler": 0.01785,
+          "params": {
+            "p_leak": 0.0005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.06938,
+          "leak_events_per_shot": 0.07194,
+          "frac_qubits_leaked_at_end": 0.0010242307692307692
+        },
+        {
+          "d": 3,
+          "p": 0.006,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 2371,
+          "shots": 100000,
+          "ler": 0.02371,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.08308,
+          "leak_events_per_shot": 0.08635,
+          "frac_qubits_leaked_at_end": 0.0012076923076923078
+        },
+        {
+          "d": 3,
+          "p": 0.007,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 3092,
+          "shots": 100000,
+          "ler": 0.03092,
+          "params": {
+            "p_leak": 0.0007000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.09472,
+          "leak_events_per_shot": 0.09974,
+          "frac_qubits_leaked_at_end": 0.0013811538461538462
+        },
+        {
+          "d": 3,
+          "p": 0.008,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 3929,
+          "shots": 100000,
+          "ler": 0.03929,
+          "params": {
+            "p_leak": 0.0008,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.10897,
+          "leak_events_per_shot": 0.11517,
+          "frac_qubits_leaked_at_end": 0.0016415384615384614
+        },
+        {
+          "d": 3,
+          "p": 0.009,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 4806,
+          "shots": 100000,
+          "ler": 0.04806,
+          "params": {
+            "p_leak": 0.0009,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.12019,
+          "leak_events_per_shot": 0.12754,
+          "frac_qubits_leaked_at_end": 0.0017669230769230767
+        },
+        {
+          "d": 3,
+          "p": 0.01,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 5616,
+          "shots": 100000,
+          "ler": 0.05616,
+          "params": {
+            "p_leak": 0.001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.13446,
+          "leak_events_per_shot": 0.14392,
+          "frac_qubits_leaked_at_end": 0.0020234615384615386
+        },
+        {
+          "d": 3,
+          "p": 0.012,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 7713,
+          "shots": 100000,
+          "ler": 0.07713,
+          "params": {
+            "p_leak": 0.0012000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.15748,
+          "leak_events_per_shot": 0.17008,
+          "frac_qubits_leaked_at_end": 0.0023946153846153844
+        },
+        {
+          "d": 5,
+          "p": 0.002,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 152,
+          "shots": 100000,
+          "ler": 0.00152,
+          "params": {
+            "p_leak": 0.0002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.14761,
+          "leak_events_per_shot": 0.15935,
+          "frac_qubits_leaked_at_end": 0.00082625
+        },
+        {
+          "d": 5,
+          "p": 0.003,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 461,
+          "shots": 100000,
+          "ler": 0.00461,
+          "params": {
+            "p_leak": 0.00030000000000000003,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.21416,
+          "leak_events_per_shot": 0.24119,
+          "frac_qubits_leaked_at_end": 0.00123
+        },
+        {
+          "d": 5,
+          "p": 0.004,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 938,
+          "shots": 100000,
+          "ler": 0.00938,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.27355,
+          "leak_events_per_shot": 0.31893,
+          "frac_qubits_leaked_at_end": 0.0016678125
+        },
+        {
+          "d": 5,
+          "p": 0.005,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 1780,
+          "shots": 100000,
+          "ler": 0.0178,
+          "params": {
+            "p_leak": 0.0005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.3317,
+          "leak_events_per_shot": 0.40077,
+          "frac_qubits_leaked_at_end": 0.0020984374999999996
+        },
+        {
+          "d": 5,
+          "p": 0.006,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 2744,
+          "shots": 100000,
+          "ler": 0.02744,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.38186,
+          "leak_events_per_shot": 0.48036,
+          "frac_qubits_leaked_at_end": 0.0024925
+        },
+        {
+          "d": 5,
+          "p": 0.007,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 3939,
+          "shots": 100000,
+          "ler": 0.03939,
+          "params": {
+            "p_leak": 0.0007000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.42785,
+          "leak_events_per_shot": 0.55483,
+          "frac_qubits_leaked_at_end": 0.00287359375
+        },
+        {
+          "d": 5,
+          "p": 0.008,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 5318,
+          "shots": 100000,
+          "ler": 0.05318,
+          "params": {
+            "p_leak": 0.0008,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.47347,
+          "leak_events_per_shot": 0.63854,
+          "frac_qubits_leaked_at_end": 0.00331828125
+        },
+        {
+          "d": 5,
+          "p": 0.009,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 7206,
+          "shots": 100000,
+          "ler": 0.07206,
+          "params": {
+            "p_leak": 0.0009,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.51509,
+          "leak_events_per_shot": 0.71974,
+          "frac_qubits_leaked_at_end": 0.00373109375
+        },
+        {
+          "d": 5,
+          "p": 0.01,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 9037,
+          "shots": 100000,
+          "ler": 0.09037,
+          "params": {
+            "p_leak": 0.001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.54958,
+          "leak_events_per_shot": 0.79373,
+          "frac_qubits_leaked_at_end": 0.00408359375
+        },
+        {
+          "d": 5,
+          "p": 0.012,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 13462,
+          "shots": 100000,
+          "ler": 0.13462,
+          "params": {
+            "p_leak": 0.0012000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.61905,
+          "leak_events_per_shot": 0.95692,
+          "frac_qubits_leaked_at_end": 0.00496390625
+        },
+        {
+          "d": 7,
+          "p": 0.002,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 72,
+          "shots": 100000,
+          "ler": 0.00072,
+          "params": {
+            "p_leak": 0.0002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.37656,
+          "leak_events_per_shot": 0.47033,
+          "frac_qubits_leaked_at_end": 0.0011976271186440678
+        },
+        {
+          "d": 7,
+          "p": 0.003,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 339,
+          "shots": 100000,
+          "ler": 0.00339,
+          "params": {
+            "p_leak": 0.00030000000000000003,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.50735,
+          "leak_events_per_shot": 0.70557,
+          "frac_qubits_leaked_at_end": 0.0017882203389830507
+        },
+        {
+          "d": 7,
+          "p": 0.004,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 817,
+          "shots": 100000,
+          "ler": 0.00817,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.6107999999999999,
+          "leak_events_per_shot": 0.94089,
+          "frac_qubits_leaked_at_end": 0.0024025423728813557
+        },
+        {
+          "d": 7,
+          "p": 0.005,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 1685,
+          "shots": 100000,
+          "ler": 0.01685,
+          "params": {
+            "p_leak": 0.0005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.69216,
+          "leak_events_per_shot": 1.17186,
+          "frac_qubits_leaked_at_end": 0.002988050847457627
+        },
+        {
+          "d": 7,
+          "p": 0.006,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 3046,
+          "shots": 100000,
+          "ler": 0.03046,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.75518,
+          "leak_events_per_shot": 1.40471,
+          "frac_qubits_leaked_at_end": 0.0035853389830508477
+        },
+        {
+          "d": 7,
+          "p": 0.007,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 4865,
+          "shots": 100000,
+          "ler": 0.04865,
+          "params": {
+            "p_leak": 0.0007000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.80737,
+          "leak_events_per_shot": 1.63501,
+          "frac_qubits_leaked_at_end": 0.004156610169491526
+        },
+        {
+          "d": 7,
+          "p": 0.008,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 7333,
+          "shots": 100000,
+          "ler": 0.07333,
+          "params": {
+            "p_leak": 0.0008,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.84825,
+          "leak_events_per_shot": 1.87383,
+          "frac_qubits_leaked_at_end": 0.004796694915254238
+        },
+        {
+          "d": 7,
+          "p": 0.009,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 10241,
+          "shots": 100000,
+          "ler": 0.10241,
+          "params": {
+            "p_leak": 0.0009,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.88044,
+          "leak_events_per_shot": 2.11282,
+          "frac_qubits_leaked_at_end": 0.005381779661016949
+        },
+        {
+          "d": 7,
+          "p": 0.01,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 13514,
+          "shots": 100000,
+          "ler": 0.13514,
+          "params": {
+            "p_leak": 0.001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.90669,
+          "leak_events_per_shot": 2.34689,
+          "frac_qubits_leaked_at_end": 0.005977372881355932
+        },
+        {
+          "d": 7,
+          "p": 0.012,
+          "ratio": 0.1,
+          "data_lru": false,
+          "errors": 20384,
+          "shots": 100000,
+          "ler": 0.20384,
+          "params": {
+            "p_leak": 0.0012000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.93887,
+          "leak_events_per_shot": 2.79364,
+          "frac_qubits_leaked_at_end": 0.007093728813559321
+        }
+      ]
+    },
+    {
+      "ratio": 0.1,
+      "data_lru": true,
+      "fit": {
+        "p_c": 0.006132745642294012,
+        "nu": 1.2526009825457296,
+        "p_c_ci": [
+          0.006019790368845856,
+          0.006231630477393369
+        ],
+        "nu_ci": [
+          1.1868899624196636,
+          1.3331594183224738
+        ],
+        "n_boot_ok": 200,
+        "converged": true,
+        "chi2_red": 1.9405392915349966,
+        "n_points": 18,
+        "p_window": [
+          0.004,
+          0.009
+        ],
+        "p0": 0.006179412156584104,
+        "crossings": {
+          "3-5": 0.005750759679625928,
+          "5-7": 0.006608064633542279
+        },
+        "weights": "binomial",
+        "approx": "single-parameter scaling, quadratic F, windowed"
+      },
+      "points": [
+        {
+          "d": 3,
+          "p": 0.002,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 328,
+          "shots": 100000,
+          "ler": 0.00328,
+          "params": {
+            "p_leak": 0.0002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.02802,
+          "leak_events_per_shot": 0.02843,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.003,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 668,
+          "shots": 100000,
+          "ler": 0.00668,
+          "params": {
+            "p_leak": 0.00030000000000000003,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.0414,
+          "leak_events_per_shot": 0.04219,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.004,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 1137,
+          "shots": 100000,
+          "ler": 0.01137,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.05612,
+          "leak_events_per_shot": 0.05782,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.005,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 1638,
+          "shots": 100000,
+          "ler": 0.01638,
+          "params": {
+            "p_leak": 0.0005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.06933,
+          "leak_events_per_shot": 0.07172,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.006,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 2250,
+          "shots": 100000,
+          "ler": 0.0225,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.08267,
+          "leak_events_per_shot": 0.08625,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.007,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 2956,
+          "shots": 100000,
+          "ler": 0.02956,
+          "params": {
+            "p_leak": 0.0007000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.09741,
+          "leak_events_per_shot": 0.10215,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.008,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 3716,
+          "shots": 100000,
+          "ler": 0.03716,
+          "params": {
+            "p_leak": 0.0008,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.10861,
+          "leak_events_per_shot": 0.11486,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.009,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 4660,
+          "shots": 100000,
+          "ler": 0.0466,
+          "params": {
+            "p_leak": 0.0009,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.12095,
+          "leak_events_per_shot": 0.12831,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.01,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 5339,
+          "shots": 100000,
+          "ler": 0.05339,
+          "params": {
+            "p_leak": 0.001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.13406,
+          "leak_events_per_shot": 0.14417,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.012,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 7357,
+          "shots": 100000,
+          "ler": 0.07357,
+          "params": {
+            "p_leak": 0.0012000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.15933000000000003,
+          "leak_events_per_shot": 0.173,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.002,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 120,
+          "shots": 100000,
+          "ler": 0.0012,
+          "params": {
+            "p_leak": 0.0002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.14926,
+          "leak_events_per_shot": 0.16142,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.003,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 342,
+          "shots": 100000,
+          "ler": 0.00342,
+          "params": {
+            "p_leak": 0.00030000000000000003,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.21349,
+          "leak_events_per_shot": 0.23935,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.004,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 807,
+          "shots": 100000,
+          "ler": 0.00807,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.27269,
+          "leak_events_per_shot": 0.31835,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.005,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 1463,
+          "shots": 100000,
+          "ler": 0.01463,
+          "params": {
+            "p_leak": 0.0005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.32688,
+          "leak_events_per_shot": 0.39619,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.006,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 2336,
+          "shots": 100000,
+          "ler": 0.02336,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.37837,
+          "leak_events_per_shot": 0.47487,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.007,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 3311,
+          "shots": 100000,
+          "ler": 0.03311,
+          "params": {
+            "p_leak": 0.0007000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.43003,
+          "leak_events_per_shot": 0.55958,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.008,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 4738,
+          "shots": 100000,
+          "ler": 0.04738,
+          "params": {
+            "p_leak": 0.0008,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.47044,
+          "leak_events_per_shot": 0.63322,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.009,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 6104,
+          "shots": 100000,
+          "ler": 0.06104,
+          "params": {
+            "p_leak": 0.0009,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.51204,
+          "leak_events_per_shot": 0.71747,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.01,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 8174,
+          "shots": 100000,
+          "ler": 0.08174,
+          "params": {
+            "p_leak": 0.001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.55169,
+          "leak_events_per_shot": 0.80177,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.012,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 12023,
+          "shots": 100000,
+          "ler": 0.12023,
+          "params": {
+            "p_leak": 0.0012000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.61861,
+          "leak_events_per_shot": 0.96055,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.002,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 40,
+          "shots": 100000,
+          "ler": 0.0004,
+          "params": {
+            "p_leak": 0.0002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.37909,
+          "leak_events_per_shot": 0.47612,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.003,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 173,
+          "shots": 100000,
+          "ler": 0.00173,
+          "params": {
+            "p_leak": 0.00030000000000000003,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.50481,
+          "leak_events_per_shot": 0.70465,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.004,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 500,
+          "shots": 100000,
+          "ler": 0.005,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.60937,
+          "leak_events_per_shot": 0.93967,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.005,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 1118,
+          "shots": 100000,
+          "ler": 0.01118,
+          "params": {
+            "p_leak": 0.0005,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.68867,
+          "leak_events_per_shot": 1.17183,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.006,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 2130,
+          "shots": 100000,
+          "ler": 0.0213,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.75934,
+          "leak_events_per_shot": 1.40964,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.007,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 3514,
+          "shots": 100000,
+          "ler": 0.03514,
+          "params": {
+            "p_leak": 0.0007000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.80774,
+          "leak_events_per_shot": 1.64401,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.008,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 5469,
+          "shots": 100000,
+          "ler": 0.05469,
+          "params": {
+            "p_leak": 0.0008,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.84491,
+          "leak_events_per_shot": 1.88177,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.009,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 7778,
+          "shots": 100000,
+          "ler": 0.07778,
+          "params": {
+            "p_leak": 0.0009,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.87937,
+          "leak_events_per_shot": 2.1176,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.01,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 10626,
+          "shots": 100000,
+          "ler": 0.10626,
+          "params": {
+            "p_leak": 0.001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.90565,
+          "leak_events_per_shot": 2.35098,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.012,
+          "ratio": 0.1,
+          "data_lru": true,
+          "errors": 17110,
+          "shots": 100000,
+          "ler": 0.1711,
+          "params": {
+            "p_leak": 0.0012000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.93975,
+          "leak_events_per_shot": 2.81749,
+          "frac_qubits_leaked_at_end": 0.0
+        }
+      ]
+    },
+    {
+      "ratio": 0.2,
+      "data_lru": false,
+      "fit": {
+        "p_c": 0.003569448282432884,
+        "nu": 1.1978451931976817,
+        "p_c_ci": [
+          0.0034690686872378682,
+          0.0036636680730293006
+        ],
+        "nu_ci": [
+          1.0902153974115403,
+          1.337730641554628
+        ],
+        "n_boot_ok": 200,
+        "converged": true,
+        "chi2_red": 3.836950861205241,
+        "n_points": 12,
+        "p_window": [
+          0.002,
+          0.005
+        ],
+        "p0": 0.0036475314417953697,
+        "crossings": {
+          "3-5": 0.003922330391347148,
+          "5-7": 0.003372732492243591
+        },
+        "weights": "binomial",
+        "approx": "single-parameter scaling, quadratic F, windowed"
+      },
+      "points": [
+        {
+          "d": 3,
+          "p": 0.002,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 545,
+          "shots": 100000,
+          "ler": 0.00545,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.05722,
+          "leak_events_per_shot": 0.05883,
+          "frac_qubits_leaked_at_end": 0.0008384615384615384
+        },
+        {
+          "d": 3,
+          "p": 0.003,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 1003,
+          "shots": 100000,
+          "ler": 0.01003,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.08302,
+          "leak_events_per_shot": 0.08645,
+          "frac_qubits_leaked_at_end": 0.0011957692307692307
+        },
+        {
+          "d": 3,
+          "p": 0.004,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 1578,
+          "shots": 100000,
+          "ler": 0.01578,
+          "params": {
+            "p_leak": 0.0008,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.10858,
+          "leak_events_per_shot": 0.11466,
+          "frac_qubits_leaked_at_end": 0.0016188461538461539
+        },
+        {
+          "d": 3,
+          "p": 0.005,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 2245,
+          "shots": 100000,
+          "ler": 0.02245,
+          "params": {
+            "p_leak": 0.001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.13415,
+          "leak_events_per_shot": 0.14329,
+          "frac_qubits_leaked_at_end": 0.0020380769230769233
+        },
+        {
+          "d": 3,
+          "p": 0.006,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 3215,
+          "shots": 100000,
+          "ler": 0.03215,
+          "params": {
+            "p_leak": 0.0012000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.15948,
+          "leak_events_per_shot": 0.17316,
+          "frac_qubits_leaked_at_end": 0.002429230769230769
+        },
+        {
+          "d": 3,
+          "p": 0.007,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 3899,
+          "shots": 100000,
+          "ler": 0.03899,
+          "params": {
+            "p_leak": 0.0014000000000000002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.18069,
+          "leak_events_per_shot": 0.199,
+          "frac_qubits_leaked_at_end": 0.002769230769230769
+        },
+        {
+          "d": 3,
+          "p": 0.008,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 4881,
+          "shots": 100000,
+          "ler": 0.04881,
+          "params": {
+            "p_leak": 0.0016,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.20498,
+          "leak_events_per_shot": 0.22835,
+          "frac_qubits_leaked_at_end": 0.0031953846153846156
+        },
+        {
+          "d": 3,
+          "p": 0.009,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 6004,
+          "shots": 100000,
+          "ler": 0.06004,
+          "params": {
+            "p_leak": 0.0018,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.2282,
+          "leak_events_per_shot": 0.25922,
+          "frac_qubits_leaked_at_end": 0.0035896153846153847
+        },
+        {
+          "d": 3,
+          "p": 0.01,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 7018,
+          "shots": 100000,
+          "ler": 0.07018,
+          "params": {
+            "p_leak": 0.002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.24983,
+          "leak_events_per_shot": 0.28561,
+          "frac_qubits_leaked_at_end": 0.003990384615384615
+        },
+        {
+          "d": 3,
+          "p": 0.012,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 9338,
+          "shots": 100000,
+          "ler": 0.09338,
+          "params": {
+            "p_leak": 0.0024000000000000002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.29476,
+          "leak_events_per_shot": 0.34559,
+          "frac_qubits_leaked_at_end": 0.0048130769230769225
+        },
+        {
+          "d": 5,
+          "p": 0.002,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 294,
+          "shots": 100000,
+          "ler": 0.00294,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.27268,
+          "leak_events_per_shot": 0.31913,
+          "frac_qubits_leaked_at_end": 0.00166671875
+        },
+        {
+          "d": 5,
+          "p": 0.003,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 802,
+          "shots": 100000,
+          "ler": 0.00802,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.38125,
+          "leak_events_per_shot": 0.47933,
+          "frac_qubits_leaked_at_end": 0.00249703125
+        },
+        {
+          "d": 5,
+          "p": 0.004,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 1608,
+          "shots": 100000,
+          "ler": 0.01608,
+          "params": {
+            "p_leak": 0.0008,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.47237,
+          "leak_events_per_shot": 0.6358,
+          "frac_qubits_leaked_at_end": 0.003279375
+        },
+        {
+          "d": 5,
+          "p": 0.005,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 2711,
+          "shots": 100000,
+          "ler": 0.02711,
+          "params": {
+            "p_leak": 0.001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.5525,
+          "leak_events_per_shot": 0.79871,
+          "frac_qubits_leaked_at_end": 0.004104375
+        },
+        {
+          "d": 5,
+          "p": 0.006,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 4333,
+          "shots": 100000,
+          "ler": 0.04333,
+          "params": {
+            "p_leak": 0.0012000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.61787,
+          "leak_events_per_shot": 0.95879,
+          "frac_qubits_leaked_at_end": 0.004943125
+        },
+        {
+          "d": 5,
+          "p": 0.007,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 6089,
+          "shots": 100000,
+          "ler": 0.06089,
+          "params": {
+            "p_leak": 0.0014000000000000002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.67356,
+          "leak_events_per_shot": 1.11039,
+          "frac_qubits_leaked_at_end": 0.0057175
+        },
+        {
+          "d": 5,
+          "p": 0.008,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 8057,
+          "shots": 100000,
+          "ler": 0.08057,
+          "params": {
+            "p_leak": 0.0016,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.72249,
+          "leak_events_per_shot": 1.2696900000000002,
+          "frac_qubits_leaked_at_end": 0.006550625
+        },
+        {
+          "d": 5,
+          "p": 0.009,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 10477,
+          "shots": 100000,
+          "ler": 0.10477,
+          "params": {
+            "p_leak": 0.0018,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.76337,
+          "leak_events_per_shot": 1.43234,
+          "frac_qubits_leaked_at_end": 0.00740875
+        },
+        {
+          "d": 5,
+          "p": 0.01,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 12750,
+          "shots": 100000,
+          "ler": 0.1275,
+          "params": {
+            "p_leak": 0.002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.79707,
+          "leak_events_per_shot": 1.5865,
+          "frac_qubits_leaked_at_end": 0.00812796875
+        },
+        {
+          "d": 5,
+          "p": 0.012,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 18013,
+          "shots": 100000,
+          "ler": 0.18013,
+          "params": {
+            "p_leak": 0.0024000000000000002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.85304,
+          "leak_events_per_shot": 1.90039,
+          "frac_qubits_leaked_at_end": 0.00975671875
+        },
+        {
+          "d": 7,
+          "p": 0.002,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 232,
+          "shots": 100000,
+          "ler": 0.00232,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.60995,
+          "leak_events_per_shot": 0.93926,
+          "frac_qubits_leaked_at_end": 0.0023929661016949154
+        },
+        {
+          "d": 7,
+          "p": 0.003,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 751,
+          "shots": 100000,
+          "ler": 0.00751,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.75656,
+          "leak_events_per_shot": 1.40511,
+          "frac_qubits_leaked_at_end": 0.0035916949152542373
+        },
+        {
+          "d": 7,
+          "p": 0.004,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 1796,
+          "shots": 100000,
+          "ler": 0.01796,
+          "params": {
+            "p_leak": 0.0008,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.84717,
+          "leak_events_per_shot": 1.8673,
+          "frac_qubits_leaked_at_end": 0.004763305084745763
+        },
+        {
+          "d": 7,
+          "p": 0.005,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 3629,
+          "shots": 100000,
+          "ler": 0.03629,
+          "params": {
+            "p_leak": 0.001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.90516,
+          "leak_events_per_shot": 2.34213,
+          "frac_qubits_leaked_at_end": 0.005942203389830508
+        },
+        {
+          "d": 7,
+          "p": 0.006,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 5894,
+          "shots": 100000,
+          "ler": 0.05894,
+          "params": {
+            "p_leak": 0.0012000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.94035,
+          "leak_events_per_shot": 2.79867,
+          "frac_qubits_leaked_at_end": 0.007077033898305085
+        },
+        {
+          "d": 7,
+          "p": 0.007,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 9061,
+          "shots": 100000,
+          "ler": 0.09061,
+          "params": {
+            "p_leak": 0.0014000000000000002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.96319,
+          "leak_events_per_shot": 3.27805,
+          "frac_qubits_leaked_at_end": 0.008290762711864406
+        },
+        {
+          "d": 7,
+          "p": 0.008,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 12554,
+          "shots": 100000,
+          "ler": 0.12554,
+          "params": {
+            "p_leak": 0.0016,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.9771,
+          "leak_events_per_shot": 3.73393,
+          "frac_qubits_leaked_at_end": 0.00945728813559322
+        },
+        {
+          "d": 7,
+          "p": 0.009,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 16550,
+          "shots": 100000,
+          "ler": 0.1655,
+          "params": {
+            "p_leak": 0.0018,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.98546,
+          "leak_events_per_shot": 4.19403,
+          "frac_qubits_leaked_at_end": 0.010648474576271187
+        },
+        {
+          "d": 7,
+          "p": 0.01,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 20640,
+          "shots": 100000,
+          "ler": 0.2064,
+          "params": {
+            "p_leak": 0.002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.9911,
+          "leak_events_per_shot": 4.64758,
+          "frac_qubits_leaked_at_end": 0.011747118644067796
+        },
+        {
+          "d": 7,
+          "p": 0.012,
+          "ratio": 0.2,
+          "data_lru": false,
+          "errors": 28562,
+          "shots": 100000,
+          "ler": 0.28562,
+          "params": {
+            "p_leak": 0.0024000000000000002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": false
+          },
+          "frac_shots_with_leakage": 0.99657,
+          "leak_events_per_shot": 5.57299,
+          "frac_qubits_leaked_at_end": 0.014088644067796608
+        }
+      ]
+    },
+    {
+      "ratio": 0.2,
+      "data_lru": true,
+      "fit": {
+        "p_c": 0.005146821530867919,
+        "nu": 1.2140097918219572,
+        "p_c_ci": [
+          0.005054789724813018,
+          0.005238343672934852
+        ],
+        "nu_ci": [
+          1.1542560086127631,
+          1.2721460315049415
+        ],
+        "n_boot_ok": 200,
+        "converged": true,
+        "chi2_red": 3.2723178393836365,
+        "n_points": 18,
+        "p_window": [
+          0.003,
+          0.008
+        ],
+        "p0": 0.005440115451687318,
+        "crossings": {
+          "3-5": 0.005199912738278285,
+          "5-7": 0.0056803181650963526
+        },
+        "weights": "binomial",
+        "approx": "single-parameter scaling, quadratic F, windowed"
+      },
+      "points": [
+        {
+          "d": 3,
+          "p": 0.002,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 475,
+          "shots": 100000,
+          "ler": 0.00475,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.05541,
+          "leak_events_per_shot": 0.05696,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.003,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 907,
+          "shots": 100000,
+          "ler": 0.00907,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.08035,
+          "leak_events_per_shot": 0.08374,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.004,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 1441,
+          "shots": 100000,
+          "ler": 0.01441,
+          "params": {
+            "p_leak": 0.0008,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.10863,
+          "leak_events_per_shot": 0.11468,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.005,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 2191,
+          "shots": 100000,
+          "ler": 0.02191,
+          "params": {
+            "p_leak": 0.001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.13427,
+          "leak_events_per_shot": 0.144,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.006,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 2846,
+          "shots": 100000,
+          "ler": 0.02846,
+          "params": {
+            "p_leak": 0.0012000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.15673,
+          "leak_events_per_shot": 0.17049,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.007,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 3796,
+          "shots": 100000,
+          "ler": 0.03796,
+          "params": {
+            "p_leak": 0.0014000000000000002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.18386,
+          "leak_events_per_shot": 0.20205,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.008,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 4529,
+          "shots": 100000,
+          "ler": 0.04529,
+          "params": {
+            "p_leak": 0.0016,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.20687,
+          "leak_events_per_shot": 0.23077,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.009,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 5649,
+          "shots": 100000,
+          "ler": 0.05649,
+          "params": {
+            "p_leak": 0.0018,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.22932,
+          "leak_events_per_shot": 0.25882000000000005,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.01,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 6548,
+          "shots": 100000,
+          "ler": 0.06548,
+          "params": {
+            "p_leak": 0.002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.25077,
+          "leak_events_per_shot": 0.2874,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 3,
+          "p": 0.012,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 8669,
+          "shots": 100000,
+          "ler": 0.08669,
+          "params": {
+            "p_leak": 0.0024000000000000002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.29435,
+          "leak_events_per_shot": 0.34629,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.002,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 207,
+          "shots": 100000,
+          "ler": 0.00207,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.27183,
+          "leak_events_per_shot": 0.31658,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.003,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 580,
+          "shots": 100000,
+          "ler": 0.0058,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.37999,
+          "leak_events_per_shot": 0.47923,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.004,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 1220,
+          "shots": 100000,
+          "ler": 0.0122,
+          "params": {
+            "p_leak": 0.0008,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.47337,
+          "leak_events_per_shot": 0.64034,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.005,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 2107,
+          "shots": 100000,
+          "ler": 0.02107,
+          "params": {
+            "p_leak": 0.001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.5522,
+          "leak_events_per_shot": 0.80382,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.006,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 3328,
+          "shots": 100000,
+          "ler": 0.03328,
+          "params": {
+            "p_leak": 0.0012000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.61716,
+          "leak_events_per_shot": 0.95961,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.007,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 4744,
+          "shots": 100000,
+          "ler": 0.04744,
+          "params": {
+            "p_leak": 0.0014000000000000002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.67322,
+          "leak_events_per_shot": 1.11597,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.008,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 6658,
+          "shots": 100000,
+          "ler": 0.06658,
+          "params": {
+            "p_leak": 0.0016,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.72033,
+          "leak_events_per_shot": 1.27634,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.009,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 8453,
+          "shots": 100000,
+          "ler": 0.08453,
+          "params": {
+            "p_leak": 0.0018,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.76394,
+          "leak_events_per_shot": 1.43667,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.01,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 10715,
+          "shots": 100000,
+          "ler": 0.10715,
+          "params": {
+            "p_leak": 0.002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.79789,
+          "leak_events_per_shot": 1.59508,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 5,
+          "p": 0.012,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 15445,
+          "shots": 100000,
+          "ler": 0.15445,
+          "params": {
+            "p_leak": 0.0024000000000000002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.85538,
+          "leak_events_per_shot": 1.91766,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.002,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 94,
+          "shots": 100000,
+          "ler": 0.00094,
+          "params": {
+            "p_leak": 0.0004,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.60837,
+          "leak_events_per_shot": 0.93984,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.003,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 336,
+          "shots": 100000,
+          "ler": 0.00336,
+          "params": {
+            "p_leak": 0.0006000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.75778,
+          "leak_events_per_shot": 1.41072,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.004,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 912,
+          "shots": 100000,
+          "ler": 0.00912,
+          "params": {
+            "p_leak": 0.0008,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.84861,
+          "leak_events_per_shot": 1.8807,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.005,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 1942,
+          "shots": 100000,
+          "ler": 0.01942,
+          "params": {
+            "p_leak": 0.001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.9043,
+          "leak_events_per_shot": 2.34959,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.006,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 3458,
+          "shots": 100000,
+          "ler": 0.03458,
+          "params": {
+            "p_leak": 0.0012000000000000001,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.9397,
+          "leak_events_per_shot": 2.81283,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.007,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 5743,
+          "shots": 100000,
+          "ler": 0.05743,
+          "params": {
+            "p_leak": 0.0014000000000000002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.96256,
+          "leak_events_per_shot": 3.29321,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.008,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 8370,
+          "shots": 100000,
+          "ler": 0.0837,
+          "params": {
+            "p_leak": 0.0016,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.97717,
+          "leak_events_per_shot": 3.75677,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.009,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 11529,
+          "shots": 100000,
+          "ler": 0.11529,
+          "params": {
+            "p_leak": 0.0018,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.98595,
+          "leak_events_per_shot": 4.21585,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.01,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 15257,
+          "shots": 100000,
+          "ler": 0.15257,
+          "params": {
+            "p_leak": 0.002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.99079,
+          "leak_events_per_shot": 4.69585,
+          "frac_qubits_leaked_at_end": 0.0
+        },
+        {
+          "d": 7,
+          "p": 0.012,
+          "ratio": 0.2,
+          "data_lru": true,
+          "errors": 23016,
+          "shots": 100000,
+          "ler": 0.23016,
+          "params": {
+            "p_leak": 0.0024000000000000002,
+            "p_seep": 0.1,
+            "reset_removes_leakage": true,
+            "data_lru": true
+          },
+          "frac_shots_with_leakage": 0.99632,
+          "leak_events_per_shot": 5.63211,
+          "frac_qubits_leaked_at_end": 0.0
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-12-28T14:11:42.832393+00:00",
+    "git_hash": "2f4d7b84b37f1b8a7828f6aa857d3fec233d1a63",
+    "seed": 0,
+    "profile": "full",
+    "packages": {
+      "qutip": "5.3.1",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0",
+      "torch": "2.5.1",
+      "numpy": "2.0.2",
+      "scipy": "1.17.1"
+    },
+    "hardware": {
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+      "processor": "x86_64",
+      "python": "3.11.17",
+      "machine": "x86_64"
+    },
+    "extra": {
+      "script": "13_leakage",
+      "wall_time_s": 95.58544325828552,
+      "energy_kwh": 0.006997819506606672,
+      "co2_kg": 0.0020350009016187535
+    }
+  }
+}

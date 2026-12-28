@@ -24,3 +24,12 @@ cat_repetition:
   shots: 20000
   max_errors: 500
   p_bit: [1.0e-6, 1.0e-5]   # illustrative cat bit-flip rates per operation
+leakage:
+  distances: [3, 5]
+  p_grid: [0.004, 0.006, 0.008, 0.01]
+  ratios: [0.0, 0.1]          # p_leak = ratio * p (per qubit per two-qubit gate)
+  data_lru: [false, true]
+  p_seep: 0.1                 # per QEC round
+  reset_removes_leakage: true
+  shots: 20000
+  workers: 8

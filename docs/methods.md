@@ -33,3 +33,16 @@ Rounds = d. Decoded with PyMatching. Bit flips are not correctable by this code
 P_bit = ½[1 − (1 − 2p_bit)^N] with N = 3·d·rounds. It grows linearly in d, which
 caps the useful distance for a given cat size. The threshold is fitted as in M4
 and is specific to this noise model.
+
+## M6. Leakage (APPROXIMATE: Pauli-twirled leakage, leakage-unaware decoder)
+Stim is two-level, so leakage is simulated shot by shot with
+`stim.FlipSimulator` while a boolean array tracks leaked qubits
+(`bifqec.noise.leakage`). After each two-qubit gate each qubit leaks with
+probability p_leak; a gate with a leaked qubit applies a uniformly random Pauli
+to its partner; a leaked qubit measures at random; after each measurement layer
+it returns with probability p_seep, fully depolarised. Ancilla measure-and-reset
+removes leakage (multi-level reset); optional per-round data LRUs remove data
+leakage. With p_leak = 0 the simulation reproduces Stim's sampler (tested).
+`scripts/13` sets p_leak = r·p and fits p_c(r) as in M4, with and without LRUs:
+each r is a ray through the (p, p_leak) plane, so p_c(r) traces the threshold
+boundary in that plane.

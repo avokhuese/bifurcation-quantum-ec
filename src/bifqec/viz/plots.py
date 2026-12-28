@@ -89,12 +89,47 @@ def plot_threshold():
     _save(fig, "fig_threshold")
 
 
+def plot_leakage():
+    d = _load("leakage_threshold.json")
+    if d is None:
+        return
+    fig, ax = plt.subplots(figsize=(5, 3.5))
+    for i, lru in enumerate((False, True)):
+        cs = sorted(
+            (c for c in d["curves"] if c["data_lru"] == lru or c["ratio"] == 0.0),
+            key=lambda c: c["ratio"],
+        )
+        cs = [c for c in cs if c["fit"].get("converged")]
+        if not cs:
+            continue
+        r = [c["ratio"] for c in cs]
+        pc = [100 * c["fit"]["p_c"] for c in cs]
+        lo = [100 * (c["fit"]["p_c"] - c["fit"]["p_c_ci"][0]) for c in cs]
+        hi = [100 * (c["fit"]["p_c_ci"][1] - c["fit"]["p_c"]) for c in cs]
+        ax.errorbar(
+            r,
+            pc,
+            yerr=[lo, hi],
+            fmt="o-",
+            capsize=3,
+            color=PALETTE[i],
+            label="data LRU each round" if lru else "no data LRU",
+        )
+    ax.set_xlabel(r"leakage ratio $p_{\mathrm{leak}}/p$")
+    ax.set_ylabel(r"threshold $p_c$ (%)")
+    ax.set_ylim(bottom=0)
+    ax.legend(frameon=False, fontsize=8)
+    fig.tight_layout()
+    _save(fig, "fig_leakage_threshold")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="render all available figures")
     ap.parse_args(argv)  # --all is the only mode; kept for the Makefile
     plot_spectral_gap()
     plot_threshold()
+    plot_leakage()
 
 
 if __name__ == "__main__":

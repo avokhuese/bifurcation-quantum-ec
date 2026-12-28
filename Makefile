@@ -21,6 +21,7 @@ smoke:
 	$(PY) scripts/06_correlated_noise.py --profile smoke
 	$(PY) scripts/07_cat_repetition_threshold.py --profile smoke
 	$(PY) scripts/08_hardware_noise.py --profile smoke
+	$(PY) scripts/13_leakage_threshold.py --profile smoke
 
 full:
 	$(PY) scripts/00_setup_data.py --profile full
@@ -32,6 +33,7 @@ full:
 	$(PY) scripts/06_correlated_noise.py --profile full
 	$(PY) scripts/07_cat_repetition_threshold.py --profile full
 	$(PY) scripts/08_hardware_noise.py --profile full
+	$(PY) scripts/13_leakage_threshold.py --profile full
 	$(PY) scripts/09_train_decoder.py --profile full
 	$(PY) scripts/10_train_surrogate.py --profile full
 	$(PY) scripts/11_train_classifier_gan.py --profile full
