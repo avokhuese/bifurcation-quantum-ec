@@ -5,6 +5,7 @@ import json
 import math
 
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -126,47 +127,70 @@ def plot_leakage():
 def plot_surrogate():
     d = _load("surrogate_metrics.json")
     lk = _load("leakage_threshold.json")
-    if d is None or lk is None or "p_c_curve" not in d:
+    na = _load("noise_axes_threshold.json")
+    if d is None or lk is None or na is None or "leakage/lru=False" not in d.get("p_c_curve", {}):
         return
-    fig, ax = plt.subplots(figsize=(5, 3.5))
-    for i, lru in enumerate((False, True)):
-        rows = [x for x in d["p_c_curve"][f"lru={lru}"] if x["p_c"] == x["p_c"]]
-        r = [x["r"] for x in rows]
-        pc = [100 * x["p_c"] for x in rows]
-        err = [100 * x["p_c_err"] for x in rows]
-        label = "data LRU each round" if lru else "no data LRU"
-        ax.plot(r, pc, "-", color=PALETTE[i], label=f"surrogate, {label}")
-        ax.fill_between(
-            r,
-            [a - b for a, b in zip(pc, err, strict=True)],
-            [a + b for a, b in zip(pc, err, strict=True)],
-            color=PALETTE[i],
-            alpha=0.15,
-            lw=0,
-        )
-        pts = sorted(
-            (c for c in lk["curves"] if c["data_lru"] == lru or c["ratio"] == 0.0),
-            key=lambda c: c["ratio"],
-        )
-        ax.errorbar(
-            [c["ratio"] for c in pts],
-            [100 * c["fit"]["p_c"] for c in pts],
-            yerr=[
-                [100 * (c["fit"]["p_c"] - c["fit"]["p_c_ci"][0]) for c in pts],
-                [100 * (c["fit"]["p_c_ci"][1] - c["fit"]["p_c"]) for c in pts],
-            ],
-            fmt="o",
-            capsize=3,
-            color=PALETTE[i],
-        )
-    r_max = max(c["ratio"] for c in lk["curves"])
-    r_end = max(x["r"] for x in d["p_c_curve"]["lru=False"])
-    ax.axvspan(r_max, r_end, color="k", alpha=0.06, lw=0, label="extrapolation")
-    ax.set_xlim(-0.01, r_end + 0.01)
-    ax.set_xlabel(r"leakage ratio $p_{\mathrm{leak}}/p$")
-    ax.set_ylabel(r"threshold $p_c$ (%)")
-    ax.set_ylim(bottom=0)
-    ax.legend(frameon=False, fontsize=7)
+    direct = [(c["ratio"], f"lru={c['data_lru']}", c["fit"], "leakage") for c in lk["curves"]]
+    direct += [(c["ratio"], f"decoder={c['decoder']}", c["fit"], c["axis"]) for c in na["curves"]]
+    panels = [
+        (
+            "leakage",
+            "r",
+            r"leakage ratio $p_{\mathrm{leak}}/p$",
+            0.0,
+            [("lru=False", "no data LRU"), ("lru=True", "data LRU each round")],
+        ),
+        (
+            "measurement",
+            "eta",
+            r"measurement ratio $p_{\mathrm{meas}}/p$",
+            1.0,
+            [("decoder=aware", "MWPM")],
+        ),
+        (
+            "correlated",
+            "lambda",
+            r"pair-error ratio $p_{\mathrm{corr}}/p$",
+            0.0,
+            [("decoder=aware", "aware MWPM"), ("decoder=unaware", "unaware MWPM")],
+        ),
+    ]
+    fig, axes = plt.subplots(1, 3, figsize=(10, 3.3), sharey=True)
+    for ax, (axis, var, xlabel, ref, variants) in zip(axes, panels, strict=True):
+        for i, (name, label) in enumerate(variants):
+            rows = [x for x in d["p_c_curve"][f"{axis}/{name}"] if x["p_c"] == x["p_c"]]
+            x = np.array([r[var] for r in rows])
+            pc = np.array([100 * r["p_c"] for r in rows])
+            err = np.array([100 * r["p_c_err"] for r in rows])
+            ax.plot(x, pc, "-", color=PALETTE[i], label=f"surrogate, {label}")
+            ax.fill_between(x, pc - err, pc + err, color=PALETTE[i], alpha=0.15, lw=0)
+            pts = sorted(
+                (t for t in direct if t[3] == axis and (t[1] == name or t[0] == ref)),
+                key=lambda t: t[0],
+            )
+            ax.errorbar(
+                [t[0] for t in pts],
+                [100 * t[2]["p_c"] for t in pts],
+                yerr=[
+                    [100 * (t[2]["p_c"] - t[2]["p_c_ci"][0]) for t in pts],
+                    [100 * (t[2]["p_c_ci"][1] - t[2]["p_c"]) for t in pts],
+                ],
+                fmt="o",
+                capsize=3,
+                color=PALETTE[i],
+            )
+        lo = min(t[0] for t in direct if t[3] == axis)
+        hi = max(t[0] for t in direct if t[3] == axis)
+        xs = [r[var] for r in d["p_c_curve"][f"{axis}/{variants[0][0]}"]]
+        for a0, a1 in ((min(xs), lo), (hi, max(xs))):
+            if a1 > a0:
+                ax.axvspan(a0, a1, color="k", alpha=0.06, lw=0)
+        if axis == "measurement":
+            ax.set_xscale("log", base=2)
+        ax.set_xlabel(xlabel)
+        ax.legend(frameon=False, fontsize=7, loc="lower left")
+    axes[0].set_ylabel(r"threshold $p_c$ (%)")
+    axes[0].set_ylim(0, None)
     fig.tight_layout()
     _save(fig, "fig_surrogate_threshold")
 

@@ -82,3 +82,29 @@ def test_threshold_curve_errors_scale_with_sigma():
 def test_threshold_curve_needs_enough_points():
     with pytest.raises(ValueError):
         fit_threshold_curve([0.0, 0.1], [0.007, 0.006], [1e-4, 1e-4], degree=2)
+
+
+def _script10():
+    import importlib.util
+    import pathlib
+
+    path = pathlib.Path(__file__).parents[1] / "scripts" / "10_train_surrogate.py"
+    spec = importlib.util.spec_from_file_location("train_surrogate_script", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_three_axis_features_ignore_flags_when_noise_is_off():
+    # LRU and decoder awareness only matter when their noise source is on, so
+    # the reference circuit must map to one input regardless of the flags.
+    f = _script10().features
+    p, d = [0.004, 0.008], [5, 7]
+    ref = f(p, d)
+    assert np.array_equal(f(p, d, r=0.0, lru=True), ref)
+    assert np.array_equal(f(p, d, lam=0.0, unaware=True), ref)
+    assert np.array_equal(f(p, d, eta=1.0), ref)
+    on = f(p, d, r=0.1, lru=True, eta=4.0, lam=0.5, unaware=True)
+    assert on[0, 3] == pytest.approx(0.1) and on[0, 4] == pytest.approx(2.0)
+    assert on[0, 6] == pytest.approx(0.5)
+    assert ref.shape == (2, 7)

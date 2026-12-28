@@ -35,13 +35,14 @@
    thresholds). Thresholds in `leakage_threshold.json` use d <= 7; for strong
    leakage without LRUs the d3-d5 and d5-d7 crossings drift downward, so p_c may
    fall further at larger d.
-9. **Threshold surrogate.** It interpolates p_c(r) no better than a
-   quadratic through the direct thresholds (5.1% vs 4.2% RMS error); its value
-   is a continuous curve with a cross-validated error, not extra accuracy. Its
-   accuracy is limited by having four leakage ratios and d <= 7: logit-LER
-   errors at d = 9, 11 are 10x those at d <= 7. Its ensemble spread is not
-   calibrated (see M7). It is trained on the leakage axis only; the
-   measurement and correlated axes (M8) are not in its training data.
+9. **Threshold surrogate.** In interpolation it is no more accurate than a
+   quadratic through the direct thresholds (2.8% vs 3.0% RMS error); its
+   value is in extrapolation along an axis (6.0% vs 25.5%) and as a continuous
+   curve. It does not predict how noise sources combine better than simply
+   adding their threshold shifts (3.2% vs 2.2% on two off-axis settings), and
+   it is trained only on single-axis sweeps with leakage at d <= 7. Its
+   measurement-axis LER curves are poorly calibrated even where its
+   thresholds are accurate. Its ensemble spread is not calibrated (see M7).
 10. **Measurement and correlated axes.** One correlated-noise model only
     (isotropic two-qubit depolarising on nearest-neighbour data pairs, once
     per round); ancilla crosstalk, longer-range and temporally correlated noise

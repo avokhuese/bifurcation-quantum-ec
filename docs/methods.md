@@ -48,21 +48,37 @@ leakage. With p_leak = 0 the simulation reproduces Stim's sampler (tested).
 each r is a ray through the (p, p_leak) plane, so p_c(r) traces the threshold
 boundary in that plane.
 
-## M7. Threshold surrogate (APPROXIMATE: learned interpolant, d <= 7)
-Only seven thresholds have been fitted directly, too few to learn p_c itself.
-`scripts/10` instead trains a deep ensemble (5 heteroscedastic MLPs, each on its
-own Gaussian NLL) on the 210 measured logical error rates of `scripts/13`:
-inputs (log10 p, d, r = p_leak/p, LRU), target logit LER with its binomial
-variance as known noise. Points at r = 0 are duplicated with LRU on, since an
-LRU is a no-op without leakage. p_c(r) is extracted from the predicted curves
-with the windowed fit of M4. Validated by leaving out each leakage ratio
-entirely: threshold RMS relative error 5.1% in interpolation and 19% in
-extrapolation (r = 0.2), against 4.2% for a quadratic through the held-in
-direct thresholds. The ensemble's member spread underestimates the error
-13-20x, so reported p_c uncertainties use the cross-validated error instead.
-The one-axis unfolding p_c(r) = c0 + c1 r + c2 r^2 is fitted to the direct
-thresholds (`fit_threshold_curve`): dp_c/dr = -3.4 +/- 0.5 % without LRUs,
--1.7 +/- 0.1 % with.
+## M7. Threshold surrogate (APPROXIMATE: learned interpolant, three axes)
+`scripts/10` trains a deep ensemble (5 heteroscedastic MLPs, each on its own
+Gaussian NLL) on all 760 measured logical error rates of the single-axis
+sweeps (`scripts/13` leakage, `scripts/14` measurement and correlated noise).
+Inputs: (log10 p, d, r, r·LRU, log2 eta, lambda, lambda·unaware); target: logit
+LER with its binomial variance as known noise. The interaction terms vanish
+when their noise source is off, so the reference circuit has one encoding
+whatever the LRU and decoder flags (the earlier one-axis model needed
+duplicated r = 0 points for this). p_c is extracted from predicted curves with
+the fit of M4, on the distances of the direct fit (leakage d = 3-7, others
+d >= 5).
+Validation by leaving out each noise strength on each axis (9 folds): p_c RMS
+relative error 2.8% in interpolation (quadratic through the held-in direct
+thresholds: 3.0%) and 6.0% in extrapolation (quadratic: 25.5%). Joint training
+cut the leakage extrapolation error from 19% (one-axis model) to 9.2%. The
+measurement-axis LER curves are less well predicted (held-out logit RMSE
+0.18-0.33, 22-56% of points within 2 sigma) although their thresholds are
+accurate (<= 1.9%). The member spread is still not calibrated (only 67% of
+p_c errors within 2 spreads; worst 8x), so p_c uncertainties use the
+cross-validated error.
+Off-axis check (`scripts/15`): measurement and correlated noise together
+(eta, lambda) = (2, 0.25) and (4, 0.5), which the surrogate never saw
+combined. Direct p_c 0.664% and 0.542%; surrogate 0.661% (-0.5%) and 0.566%
+(+4.5%); the additive prediction p_c(eta) + p_c(lambda) - p_c(ref) gives
+0.650% (-2.1%) and 0.530% (-2.3%). The surrogate does not beat the additive
+baseline (RMS 3.2% vs 2.2%). Both combinations lie ~0.013 points above
+additive (2.2 sigma each, statistical; within the systematic spread of absolute
+fits): a weakly sub-additive, positive cross term.
+The one-axis unfoldings p_c(r) = c0 + c1 r + c2 r^2 (degree 1 for the
+measurement axis) are fitted to the direct thresholds with statistical and
+systematic errors in quadrature (`fit_threshold_curve`).
 
 ## M8. Measurement-error and correlated-noise axes (APPROXIMATE: MWPM, d <= 11)
 `scripts/14` scales one extra noise source with the uniform circuit noise p:

@@ -44,6 +44,7 @@ noise_axes:
   p_grid: [0.004, 0.006, 0.008, 0.01]
   meas_ratios: [1.0, 4.0]        # p_meas = eta * p
   corr_ratios: [0.0, 0.5]        # p_corr = lambda * p, DEPOLARIZE2 per NN data pair per round
+  combined: [[4.0, 0.5]]   # [eta, lambda] off-axis checks (scripts/15)
   shots: 20000
   max_errors: 2000
   workers: 8

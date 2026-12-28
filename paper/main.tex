@@ -137,9 +137,9 @@ family, and its local expansion
 \label{eq:unfolding}
 \end{equation}
 is the quantity a hardware designer needs. Here we measure $c_0$, $c_{1,i}$
-and the diagonal $c_{2,ii}$ along each axis separately. Cross terms
-$c_{2,ij}$, which would show whether noise sources compound, are left for
-future work.
+and the diagonal $c_{2,ii}$ along each axis separately, and test at two
+points whether measurement and correlated errors compound, i.e.\ the sign of
+their cross term $c_{2,ij}$ (Section~\ref{sec:combined}).
 
 \subsection{What the Lindbladian layer does and does not provide}
 For the two-photon-driven cat qubit~\cite{mirrahimi2014dynamically}, the
@@ -373,6 +373,22 @@ physical units (per gate, per pair and round, per measurement), so the
 ranking says which knob matters most \emph{at equal ratio to $p$}, not which
 error source is most harmful on a particular device.
 
+\subsection{Do noise sources compound?}\label{sec:combined}
+If two noise sources acted independently on the threshold, their shifts would
+add: $\pc(\eta,\lambda)\approx\pc(\eta)+\pc(\lambda)-c_0$. We simulated
+measurement and correlated errors together at $(\eta,\lambda)=(2,0.25)$ and
+$(4,0.5)$ with the aware decoder and the same fit ($d=5$--$11$). The direct
+thresholds are \SI{0.664}{\percent} and \SI{0.542}{\percent}; the additive
+predictions are \SI{0.650}{\percent} and \SI{0.530}{\percent}. Both
+combinations lie $0.012$--$0.014$ percentage points above additive, each
+$2.2\sigma$ in statistical terms (the two tests share the reference fit and
+are not independent). This points to a small positive cross term: the two
+sources cost slightly less together than the sum of their separate costs. The
+excess is below the systematic uncertainty of absolute thresholds, but that
+systematic largely cancels in a difference of fits made the same way. To
+first order, adding the per-axis shifts of Table~\ref{tab:unfolding} predicts
+these combined thresholds to within \SI{2.3}{\percent}.
+
 \subsection{Below threshold: the suppression factor}
 \begin{table}[t]
 \centering
@@ -468,33 +484,45 @@ simpler learned components: a surrogate for the threshold curve and a neural
 decoder.
 
 \subsection{Threshold surrogate}
-Only seven leakage-axis thresholds were measured directly, too few to learn
-$\pc(r)$ itself. We therefore train a deep ensemble~\cite{lakshminarayanan2017simple}
-of five heteroscedastic MLPs~\cite{nix1994estimating} on the 210 underlying
-logical error rates. The inputs are $(\log_{10}p,d,r,\mathrm{LRU})$, the
-target is the logit of $P_L$, and the binomial variance enters as known
-noise. We then extract $\pc(r)$ from the predicted curves with the fit of
-Section~\ref{sec:methods}.
+Eighteen thresholds were fitted directly, too few to learn $\pc$ itself. We
+therefore train a deep ensemble~\cite{lakshminarayanan2017simple} of five
+heteroscedastic MLPs~\cite{nix1994estimating} on the 760 logical error rates
+behind them, from all three axes. The inputs are $(\log_{10}p,\ d,\ r,\
+r\cdot\mathrm{LRU},\ \log_2\eta,\ \lambda,\ \lambda\cdot\mathrm{unaware})$; the
+interaction terms vanish when their noise source is off, so the reference
+circuit has a single encoding. The target is the logit of $P_L$, with the
+binomial variance as known noise. Thresholds are extracted from the predicted
+curves with the fit of Section~\ref{sec:methods}, on the same distances as the
+direct fits.
 
-Leaving out each leakage ratio in turn gives a relative RMS threshold
-error of \SI{5.1}{\percent} in interpolation and \SI{19}{\percent} in
-extrapolation (to $r=0.2$). A quadratic through the held-in direct thresholds
-achieves \SI{4.2}{\percent} in interpolation, so the surrogate offers a
-continuous curve rather than extra accuracy. The ensemble's member spread
-underestimates the cross-validated error 13--20-fold, so the uncertainty
-bands in Fig.~\ref{fig:surrogate} use the cross-validated error. The
-surrogate predicts held-out $d\le7$ logical error rates with logit RMSE
-$0.05$, but this degrades tenfold at $d=9,11$: it should not be used to
-extrapolate in distance.
+Leaving out each noise strength on each axis in turn (nine folds) gives a
+relative RMS threshold error of \SI{2.8}{\percent} in interpolation and
+\SI{6.0}{\percent} in extrapolation to the ends of an axis. A quadratic
+through the held-in direct thresholds of the same axis achieves
+\SI{3.0}{\percent} and \SI{25.5}{\percent}. The surrogate thus adds little
+when interpolating but extrapolates along an axis far better, helped by the
+other axes. Its leakage extrapolation error is \SI{9.2}{\percent}, compared
+with \SI{19}{\percent} for the same model trained on the leakage axis alone.
+It does not, however, predict the combined settings of
+Section~\ref{sec:combined} better than the additive rule (RMS
+\SI{3.2}{\percent} vs \SI{2.2}{\percent}): it has never seen two noise
+sources together. Two further cautions apply. On the measurement axis the
+predicted thresholds are accurate (errors $\le\SI{1.9}{\percent}$), but
+held-out logical error rates are not (logit RMSE up to $0.33$). The ensemble's
+member spread is not calibrated either: only \SI{67}{\percent} of threshold
+errors fall within two spreads. The bands in Fig.~\ref{fig:surrogate}
+therefore show the cross-validated error.
 
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=\columnwidth]{fig_surrogate_threshold}
-  \caption{Deep-ensemble surrogate for $\pc(\pleak/p)$ (lines; bands:
-    cross-validated relative error) against direct finite-size-scaling fits
-    (markers). Shaded: extrapolation beyond the training range.}
+  \includegraphics[width=\textwidth]{fig_surrogate_threshold}
+  \caption{Three-axis deep-ensemble surrogate for the threshold (lines;
+    bands: cross-validated relative error) against direct finite-size-scaling
+    fits (markers) along the leakage, measurement-error and correlated-noise
+    axes. Shaded: extrapolation beyond the training range. Small kinks come
+    from the windowed threshold fit, not the network.}
   \label{fig:surrogate}
-\end{figure}
+\end{figure*}
 
 \subsection{Recurrent neural decoder}
 A GRU decoder~\cite{torlai2017neural,baireuther2018machine,bausch2024learning}
@@ -532,8 +560,9 @@ value of knowing the noise.
 \paragraph*{Theory} The bifurcation framing organises the measurements, but
 we have not derived the unfolding coefficients from a microscopic model. Doing
 so, for example from the random-bond Ising or gauge models that map circuit
-noise to stat-mech~\cite{chubb2021statistical}, and measuring the cross terms
-$c_{2,ij}$, are the natural next steps.
+noise to stat-mech~\cite{chubb2021statistical}, and mapping the cross terms
+$c_{2,ij}$ beyond our two-point test, including those involving leakage, are
+the natural next steps.
 
 %==========================================================================
 \section{Conclusion}
