@@ -1,0 +1,28 @@
+profile: full
+seed: [0, 1, 2, 3, 4]
+lindblad:
+  nmax: 24
+  k_eigs: 12
+  kappa2: 1.0
+  epsilon2: [0.40, 0.45, 0.50, 0.55, 0.60, 0.70]
+  kappa1: [0.001, 0.002, 0.005, 0.01, 0.02, 0.05]
+  alpha_target: [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+codes:
+  distances: [3, 5, 7, 9, 11]
+  rounds: d   # rounds = distance (standard memory experiment)
+  p_grid: [0.003, 0.004, 0.005, 0.006, 0.007, 0.008, 0.009, 0.010, 0.012, 0.015, 0.020]
+  shots: 200000
+  max_errors: 2000
+ml:
+  seeds: [0, 1, 2]
+  decoder_epochs: 30
+  surrogate_epochs: 400
+  classifier_epochs: 20
+  gan_epochs: 200
+cat_repetition:
+  distances: [3, 5, 7, 9, 11]
+  rounds: d
+  p_grid: [0.01, 0.015, 0.02, 0.025, 0.028, 0.03, 0.032, 0.035, 0.04, 0.05]
+  shots: 200000
+  max_errors: 2000
+  p_bit: [1.0e-6, 1.0e-5]   # illustrative cat bit-flip rates per operation

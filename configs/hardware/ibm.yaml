@@ -1,0 +1,11 @@
+# Literature/snapshot-derived approximation, NOT a live calibration.
+# IBM documents that fake_provider snapshots are historical and not
+# representative of current hardware.
+source: "qiskit_ibm_runtime.fake_provider.FakeSherbrooke"
+mapping: "T1/T2 -> depolarising + readout; 2q gate -> depolarising p2"
+approx: true
+params:
+  p1q: 3.0e-4
+  p2q: 8.0e-3
+  p_meas: 1.5e-2
+  p_reset: 1.0e-3

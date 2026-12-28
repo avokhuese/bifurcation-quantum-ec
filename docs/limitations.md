@@ -1,0 +1,27 @@
+# Limitations and honest negative/partial results
+
+1. **Lindbladian is linear.** Bifurcations are properties of the mean-field
+   flow and of gap closing in the thermodynamic limit — not of the finite-N
+   Liouvillian matrix. We keep the two layers separate.
+2. **Exceptional points** are detected with a numerical tolerance (config
+   YAML), not classified exactly. Near-degenerate real eigenvalues can trigger
+   the detector; see `exceptional_point_scan`.
+3. **Cat-qubit saturation.** The Lindbladian model predicts clean exponential
+   bit-flip suppression; experiment saturates (~1 ms). This discrepancy is a
+   model limitation, not a numerical error, and is reported in
+   `results/tables/cat_scaling.json`.
+4. **Circuit-level threshold is a range.** Literature spans ~0.5–1.1% with
+   cycle-count dependence. We report a fitted value with CI and a range, never
+   a single number.
+5. **Hopf-GAN.** A GAN equilibrium is a saddle of the game Jacobian, not an
+   attractor. Complex-pair crossings are Hopf-*like*. The full parameter-space
+   Jacobian is intractable at width >~64; we use a reduced projection and label
+   it approximate.
+6. **Quantinuum** parameters are literature-derived, not raw QEC data.
+7. **Confined normal forms in E3 datasets.** The truncated transcritical and
+   saddle-node flows diverge to -inf once noise pushes a trajectory past the
+   unstable point. A weak confining term -x^5 is added (shifts the stable branch
+   by 0.1% and 1.6% at mu = 0.1), so escaping trajectories settle near x = -1.
+   At mu = 0.1, noise 0.02, 66% of transcritical trajectories end there, which a
+   classifier can learn as a class signature; it comes from the confinement, not
+   from the normal form.

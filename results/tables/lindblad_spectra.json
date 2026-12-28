@@ -1,0 +1,163 @@
+{
+  "profile": "full",
+  "trace": [
+    {
+      "nmax": 12,
+      "trace": {
+        "trace_preserved": true,
+        "residual": 0.0
+      },
+      "herm": {
+        "hermiticity_preserved": true,
+        "residual": 0.0
+      }
+    },
+    {
+      "nmax": 16,
+      "trace": {
+        "trace_preserved": true,
+        "residual": 0.0
+      },
+      "herm": {
+        "hermiticity_preserved": true,
+        "residual": 0.0
+      }
+    },
+    {
+      "nmax": 20,
+      "trace": {
+        "trace_preserved": true,
+        "residual": 0.0
+      },
+      "herm": {
+        "hermiticity_preserved": true,
+        "residual": 0.0
+      }
+    }
+  ],
+  "gap_vs_kappa1": {
+    "1.0": [
+      {
+        "kappa1": 0.001,
+        "gap": 0.00013732015786769303,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.002,
+        "gap": 0.000275136750110856,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.005,
+        "gap": 0.000691552369463897,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.01,
+        "gap": 0.0013953869052585233,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.02,
+        "gap": 0.002839267928801226,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.05,
+        "gap": 0.0074497938013195686,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.001,
+        "gap": 0.00013732010351268645,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.002,
+        "gap": 0.00027513669550070167,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.005,
+        "gap": 0.0006915523141211358,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.01,
+        "gap": 0.0013953868487919052,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.02,
+        "gap": 0.0028392678703197923,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.05,
+        "gap": 0.007449793738249462,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.001,
+        "gap": 0.00013732010355546438,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.002,
+        "gap": 0.00027513669551555226,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.005,
+        "gap": 0.0006915523141375291,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.01,
+        "gap": 0.0013953868488440124,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.02,
+        "gap": 0.0028392678703541437,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.05,
+        "gap": 0.007449793738303376,
+        "n_steady": 1
+      }
+    ]
+  },
+  "vdp": [
+    {
+      "gap": 0.04790628449636319
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-10-20T23:34:15.363451+00:00",
+    "git_hash": "unknown",
+    "seed": 0,
+    "profile": "full",
+    "packages": {
+      "qutip": "5.3.1",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0",
+      "torch": "2.5.1",
+      "numpy": "2.0.2",
+      "scipy": "1.17.1"
+    },
+    "hardware": {
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+      "processor": "x86_64",
+      "python": "3.11.17",
+      "machine": "x86_64"
+    },
+    "extra": {
+      "script": "01_lindblad",
+      "wall_time_s": 5.0746893882751465,
+      "energy_kwh": 4.056081084984842e-05,
+      "co2_kg": 1.179528659919017e-05
+    }
+  }
+}

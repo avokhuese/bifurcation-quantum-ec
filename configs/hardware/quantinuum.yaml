@@ -1,0 +1,7 @@
+# LITERATURE-DERIVED, NOT RAW QEC DATA.
+source: "Quantinuum H2-1 two-qubit gate fidelity ~99.8% (2024)"
+approx: true
+params:
+  p2q: 2.0e-3
+  p1q: 3.0e-4
+  p_meas: 3.0e-3

@@ -1,0 +1,8 @@
+# Raw experimental data: Zenodo 10.5281/zenodo.13273331
+source_doi: "10.5281/zenodo.13273331"
+licence: "CC-BY-4.0"
+access_date: "2026-10-19"
+reported:
+  d7_ler_per_cycle: 0.00143   # 0.143% +/- 0.003%
+  lambda: 2.14                # +/- 0.02
+approx: false

@@ -1,0 +1,61 @@
+{
+  "profile": "smoke",
+  "trace": [
+    {
+      "nmax": 12,
+      "trace": {
+        "trace_preserved": true,
+        "residual": 1.4654943925052066e-14
+      },
+      "herm": {
+        "hermiticity_preserved": true,
+        "residual": 4.5516436068047794e-14
+      }
+    }
+  ],
+  "gap_vs_kappa1": {
+    "1.0": [
+      {
+        "kappa1": 0.005,
+        "gap": 0.0006915523694560136,
+        "n_steady": 1
+      },
+      {
+        "kappa1": 0.02,
+        "gap": 0.0028392679288092378,
+        "n_steady": 1
+      }
+    ]
+  },
+  "vdp": [
+    {
+      "gap": 0.04790628449637557
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-10-20T23:00:06.802861+00:00",
+    "git_hash": "unknown",
+    "seed": 0,
+    "profile": "smoke",
+    "packages": {
+      "qutip": "5.0.1",
+      "stim": "1.15.0",
+      "pymatching": "2.2.0",
+      "torch": "2.4.1",
+      "numpy": "1.24.4",
+      "scipy": "1.7.3"
+    },
+    "hardware": {
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.10",
+      "processor": "x86_64",
+      "python": "3.8.8",
+      "machine": "x86_64"
+    },
+    "extra": {
+      "script": "01_lindblad",
+      "wall_time_s": 4.416727542877197,
+      "energy_kwh": 2.6202543727639197e-06,
+      "co2_kg": 7.619830728716118e-07
+    }
+  }
+}

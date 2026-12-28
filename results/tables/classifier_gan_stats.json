@@ -1,0 +1,56 @@
+{
+  "dataset_stats": {
+    "pitchfork": {
+      "shape": [
+        50,
+        200,
+        2
+      ],
+      "mean_var": 0.009160532616078854,
+      "x_final_range": [
+        -0.4004839360713959,
+        0.47138500213623047
+      ],
+      "frac_x_final_negative": 0.54
+    },
+    "transcritical": {
+      "shape": [
+        50,
+        200,
+        2
+      ],
+      "mean_var": 0.0327945239841938,
+      "x_final_range": [
+        -1.0837924480438232,
+        0.32451844215393066
+      ],
+      "frac_x_final_negative": 0.66
+    },
+    "saddle_node": {
+      "shape": [
+        50,
+        200,
+        2
+      ],
+      "mean_var": 0.00789764802902937,
+      "x_final_range": [
+        0.05242643877863884,
+        0.5303717255592346
+      ],
+      "frac_x_final_negative": 0.0
+    },
+    "hopf": {
+      "shape": [
+        50,
+        200,
+        2
+      ],
+      "mean_var": 0.043229684233665466,
+      "x_final_range": [
+        -0.4175899922847748,
+        0.6745322346687317
+      ],
+      "frac_x_final_negative": 0.34
+    }
+  }
+}

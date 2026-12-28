@@ -1,0 +1,156 @@
+{
+  "rows": [
+    {
+      "eps2": 0.4,
+      "kappa1": 0.001,
+      "alpha2_meanfield": 0.3995,
+      "gap": 0.0002026137028431638,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.4,
+      "kappa1": 0.005,
+      "alpha2_meanfield": 0.3975,
+      "gap": 0.0010177934757259885,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.4,
+      "kappa1": 0.02,
+      "alpha2_meanfield": 0.39,
+      "gap": 0.00414074194994899,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.45,
+      "kappa1": 0.001,
+      "alpha2_meanfield": 0.4495,
+      "gap": 0.00017847520502199088,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.45,
+      "kappa1": 0.005,
+      "alpha2_meanfield": 0.4475,
+      "gap": 0.0008972513966198038,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.45,
+      "kappa1": 0.02,
+      "alpha2_meanfield": 0.44,
+      "gap": 0.0036608308046937204,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.5,
+      "kappa1": 0.001,
+      "alpha2_meanfield": 0.4995,
+      "gap": 0.00015676618131203515,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.5,
+      "kappa1": 0.005,
+      "alpha2_meanfield": 0.4975,
+      "gap": 0.0007887787954959838,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.5,
+      "kappa1": 0.02,
+      "alpha2_meanfield": 0.49,
+      "gap": 0.0032280592208366716,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.55,
+      "kappa1": 0.001,
+      "alpha2_meanfield": 0.5495000000000001,
+      "gap": 0.00013732010351872923,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.55,
+      "kappa1": 0.005,
+      "alpha2_meanfield": 0.5475000000000001,
+      "gap": 0.0006915523141275266,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.55,
+      "kappa1": 0.02,
+      "alpha2_meanfield": 0.54,
+      "gap": 0.002839267870303517,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.6,
+      "kappa1": 0.001,
+      "alpha2_meanfield": 0.5995,
+      "gap": 0.00011996838310383455,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.6,
+      "kappa1": 0.005,
+      "alpha2_meanfield": 0.5975,
+      "gap": 0.0006047385541762857,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.6,
+      "kappa1": 0.02,
+      "alpha2_meanfield": 0.59,
+      "gap": 0.0024912609544692527,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.7,
+      "kappa1": 0.001,
+      "alpha2_meanfield": 0.6995,
+      "gap": 9.087948167982887e-05,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.7,
+      "kappa1": 0.005,
+      "alpha2_meanfield": 0.6975,
+      "gap": 0.00045904407516397485,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.7,
+      "kappa1": 0.02,
+      "alpha2_meanfield": 0.69,
+      "gap": 0.001904922280108651,
+      "n_steady": 1
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-10-20T23:35:18.551373+00:00",
+    "git_hash": "unknown",
+    "seed": 0,
+    "profile": "full",
+    "packages": {
+      "qutip": "5.3.1",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0",
+      "torch": "2.5.1",
+      "numpy": "2.0.2",
+      "scipy": "1.17.1"
+    },
+    "hardware": {
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+      "processor": "x86_64",
+      "python": "3.11.17",
+      "machine": "x86_64"
+    },
+    "extra": {
+      "script": "02_cat_scaling",
+      "wall_time_s": 4.696871995925903,
+      "energy_kwh": 2.139227629630815e-05,
+      "co2_kg": 6.2209809083478925e-06
+    }
+  }
+}

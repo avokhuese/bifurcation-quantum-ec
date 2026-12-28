@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+results/**/*.pt
+results/**/*.safetensors
+data/processed/*.npz
+data/processed/*.csv
+!data/processed/.gitkeep
+# tool artefacts
+.coverage
+*.egg-info/

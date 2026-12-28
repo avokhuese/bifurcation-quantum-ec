@@ -1,0 +1,26 @@
+profile: smoke
+seed: [0, 1, 2]
+output_root: results
+lindblad:
+  nmax: 12
+  k_eigs: 6
+  kappa2: 1.0
+  epsilon2: [0.45, 0.55]
+  kappa1: [0.005, 0.02]
+  alpha_target: [1.0, 1.5]
+bifurcation:
+  n_grid: 401
+  continuation_step: 0.01
+codes:
+  distances: [3, 5, 7]
+  rounds: d   # rounds = distance (standard memory experiment)
+  p_grid: [0.005, 0.008, 0.012, 0.018, 0.025, 0.035]
+  shots: 20000
+  max_errors: 500
+cat_repetition:
+  distances: [3, 5, 7]
+  rounds: d
+  p_grid: [0.015, 0.02, 0.025, 0.03, 0.035, 0.04, 0.05]
+  shots: 20000
+  max_errors: 500
+  p_bit: [1.0e-6, 1.0e-5]   # illustrative cat bit-flip rates per operation

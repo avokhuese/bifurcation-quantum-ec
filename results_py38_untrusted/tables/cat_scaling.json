@@ -1,0 +1,58 @@
+{
+  "rows": [
+    {
+      "eps2": 0.45,
+      "kappa1": 0.005,
+      "alpha2_meanfield": 0.4475,
+      "gap": 0.0008972513965933938,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.45,
+      "kappa1": 0.02,
+      "alpha2_meanfield": 0.44,
+      "gap": 0.0036608308046978083,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.55,
+      "kappa1": 0.005,
+      "alpha2_meanfield": 0.5475000000000001,
+      "gap": 0.0006915523141344903,
+      "n_steady": 1
+    },
+    {
+      "eps2": 0.55,
+      "kappa1": 0.02,
+      "alpha2_meanfield": 0.54,
+      "gap": 0.002839267870295402,
+      "n_steady": 1
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-10-20T23:03:25.143290+00:00",
+    "git_hash": "unknown",
+    "seed": 0,
+    "profile": "smoke",
+    "packages": {
+      "qutip": "5.0.1",
+      "stim": "1.15.0",
+      "pymatching": "2.2.0",
+      "torch": "2.4.1",
+      "numpy": "1.24.4",
+      "scipy": "1.7.3"
+    },
+    "hardware": {
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.10",
+      "processor": "x86_64",
+      "python": "3.8.8",
+      "machine": "x86_64"
+    },
+    "extra": {
+      "script": "02_cat_scaling",
+      "wall_time_s": 4.228912830352783,
+      "energy_kwh": 1.5512814789620903e-06,
+      "co2_kg": 4.5112041048957073e-07
+    }
+  }
+}
