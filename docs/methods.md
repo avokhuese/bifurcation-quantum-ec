@@ -19,7 +19,8 @@ z' = (μ + iω)z − |z|²z has first Lyapunov coefficient l₁ = −1 < 0, henc
 supercritical. Numerical cross-check in `scripts/04`.
 
 ## M4. Surface-code threshold (APPROXIMATE: single-parameter scaling)
-P_L = F((p − p_c)d^{1/ν}) with logistic F. The approximation is the neglect
+P_L = F((p − p_c)d^{1/ν}) with quadratic F, fitted within ±50% of the median
+pairwise crossing (binomial weights, 200-sample bootstrap). The approximation is the neglect
 of corrections to scaling; quantified by the bootstrap CI in
 `results/tables/surface_threshold.json`.
 ## M5. Cat-qubit repetition code (APPROXIMATE: phase-flip-only circuit noise)
