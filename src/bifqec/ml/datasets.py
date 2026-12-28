@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 import numpy as np
 import stim
+
 
 def detector_dataset(circuit: stim.Circuit, shots: int, seed: int = 0):
     dem = circuit.detector_error_model(decompose_errors=True)
@@ -8,8 +10,10 @@ def detector_dataset(circuit: stim.Circuit, shots: int, seed: int = 0):
     det, obs = sampler.sample(shots, separate_observables=True)
     return det.astype(np.float32), obs.astype(np.float32)
 
-def normal_form_trajectories(kind: str, n: int, T: int, mu: float,
-                             noise: float, seed: int = 0, confine: float = 1.0):
+
+def normal_form_trajectories(
+    kind: str, n: int, T: int, mu: float, noise: float, seed: int = 0, confine: float = 1.0
+):
     """Synthetic trajectories for E3: pitchfork, transcritical, saddle-node, hopf.
 
     Euler-Maruyama, dt = 0.05.  The truncated transcritical (mu x - x^2) and
@@ -34,9 +38,11 @@ def normal_form_trajectories(kind: str, n: int, T: int, mu: float,
                     dx = mu * s[0] - s[0] ** 3
                     dy = -s[1]
                 elif kind == "transcritical":
-                    dx = mu * s[0] - s[0] ** 2 - confine * s[0] ** 5; dy = -s[1]
+                    dx = mu * s[0] - s[0] ** 2 - confine * s[0] ** 5
+                    dy = -s[1]
                 elif kind == "saddle_node":
-                    dx = mu - s[0] ** 2 - confine * s[0] ** 5; dy = -s[1]
+                    dx = mu - s[0] ** 2 - confine * s[0] ** 5
+                    dy = -s[1]
                 elif kind == "hopf":
                     r2 = s[0] ** 2 + s[1] ** 2
                     dx = mu * s[0] - s[1] - s[0] * r2

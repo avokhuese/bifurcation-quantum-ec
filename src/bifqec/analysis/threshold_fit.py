@@ -14,7 +14,9 @@ several decades and saturate near 0.5, not 1, so a logistic cannot describe
 them and the fit ran away (p_c ~ 4, nu ~ -9000).  The scaling form only holds
 near p_c, which is why the fit is now windowed.
 """
+
 from __future__ import annotations
+
 import numpy as np
 from scipy.optimize import least_squares
 
@@ -46,7 +48,9 @@ def curve_crossing(ps, d1_lers, d2_lers):
 
 def pairwise_crossings(ps, ds, lers):
     """Crossings of consecutive distances, e.g. {"3-5": p, "5-7": p, ...}."""
-    ps = np.asarray(ps, float); ds = np.asarray(ds); lers = np.asarray(lers, float)
+    ps = np.asarray(ps, float)
+    ds = np.asarray(ds)
+    lers = np.asarray(lers, float)
     dist = sorted(set(ds.tolist()))
     lab = lambda v: str(int(v)) if float(v).is_integer() else str(v)
     out = {}
@@ -62,10 +66,17 @@ def pairwise_crossings(ps, ds, lers):
 
 
 def _nan_result(reason, **extra):
-    return {"p_c": float("nan"), "nu": float("nan"),
-            "p_c_ci": [float("nan")] * 2, "nu_ci": [float("nan")] * 2,
-            "n_boot_ok": 0, "converged": False, "reason": reason,
-            "approx": "single-parameter scaling, quadratic F", **extra}
+    return {
+        "p_c": float("nan"),
+        "nu": float("nan"),
+        "p_c_ci": [float("nan")] * 2,
+        "nu_ci": [float("nan")] * 2,
+        "n_boot_ok": 0,
+        "converged": False,
+        "reason": reason,
+        "approx": "single-parameter scaling, quadratic F",
+        **extra,
+    }
 
 
 def _fit_once(p, d, y, sig, x0, bounds):
@@ -73,12 +84,14 @@ def _fit_once(p, d, y, sig, x0, bounds):
         pc, nu, A, B, C = th
         x = (p - pc) * d ** (1.0 / nu)
         return (A + B * x + C * x * x - y) / sig
+
     r = least_squares(resid, x0, bounds=bounds, x_scale="jac", max_nfev=20000)
-    return r.x, float(np.sum(r.fun ** 2))
+    return r.x, float(np.sum(r.fun**2))
 
 
-def finite_size_collapse(ps, ds, lers, p0=None, nu0=1.5, n_boot=200, seed=0,
-                         shots=None, window=0.5, min_points=6):
+def finite_size_collapse(
+    ps, ds, lers, p0=None, nu0=1.5, n_boot=200, seed=0, shots=None, window=0.5, min_points=6
+):
     """Windowed finite-size scaling fit; returns p_c, nu and bootstrap 95% CIs.
 
     ps, ds, lers : per-point physical error rate, distance, logical error rate.
@@ -91,15 +104,16 @@ def finite_size_collapse(ps, ds, lers, p0=None, nu0=1.5, n_boot=200, seed=0,
 
     Never raises on bad data: returns NaNs with ``converged=False`` instead.
     """
-    ps = np.asarray(ps, float); ds = np.asarray(ds, float); lers = np.asarray(lers, float)
+    ps = np.asarray(ps, float)
+    ds = np.asarray(ds, float)
+    lers = np.asarray(lers, float)
     shots = None if shots is None else np.asarray(shots, float)
 
     crossings = pairwise_crossings(ps, ds, lers)
     finite = [c for c in crossings.values() if np.isfinite(c)]
     if p0 is None:
         if not finite:
-            return _nan_result("no crossing between distance curves",
-                               crossings=crossings)
+            return _nan_result("no crossing between distance curves", crossings=crossings)
         p0 = float(np.median(finite))
 
     m = np.abs(ps - p0) <= window * p0
@@ -117,8 +131,7 @@ def finite_size_collapse(ps, ds, lers, p0=None, nu0=1.5, n_boot=200, seed=0,
         return np.maximum(0.1 * yv, 1e-12)
 
     lo_p, hi_p = p.min(), p.max()
-    bounds = ([lo_p, 0.3, -np.inf, -np.inf, -np.inf],
-              [hi_p, 5.0, np.inf, np.inf, np.inf])
+    bounds = ([lo_p, 0.3, -np.inf, -np.inf, -np.inf], [hi_p, 5.0, np.inf, np.inf, np.inf])
     y0 = float(np.interp(p0, *_sorted(p, y)))
     x0 = [np.clip(p0, lo_p, hi_p), nu0, y0, y0 / max(p0, 1e-12), 0.0]
     try:
@@ -143,17 +156,23 @@ def finite_size_collapse(ps, ds, lers, p0=None, nu0=1.5, n_boot=200, seed=0,
         except (ValueError, RuntimeError):
             continue
     boot = np.array(boot)
-    ci = (np.percentile(boot, [2.5, 97.5], axis=0) if len(boot)
-          else np.full((2, 2), np.nan))
+    ci = np.percentile(boot, [2.5, 97.5], axis=0) if len(boot) else np.full((2, 2), np.nan)
 
     # A fit pinned to the edge of its p bounds has not found an interior p_c.
     edge = 1e-6 * (hi_p - lo_p)
     converged = bool(lo_p + edge < th[0] < hi_p - edge and 0.3 < th[1] < 5.0)
-    return {"p_c": float(th[0]), "nu": float(th[1]),
-            "p_c_ci": ci[:, 0].tolist(), "nu_ci": ci[:, 1].tolist(),
-            "n_boot_ok": int(len(boot)), "converged": converged,
-            "chi2_red": chi2 / dof, "n_points": int(len(y)),
-            "p_window": [float(lo_p), float(hi_p)], "p0": float(p0),
-            "crossings": crossings,
-            "weights": "binomial" if n is not None else "10% relative",
-            "approx": "single-parameter scaling, quadratic F, windowed"}
+    return {
+        "p_c": float(th[0]),
+        "nu": float(th[1]),
+        "p_c_ci": ci[:, 0].tolist(),
+        "nu_ci": ci[:, 1].tolist(),
+        "n_boot_ok": len(boot),
+        "converged": converged,
+        "chi2_red": chi2 / dof,
+        "n_points": len(y),
+        "p_window": [float(lo_p), float(hi_p)],
+        "p0": float(p0),
+        "crossings": crossings,
+        "weights": "binomial" if n is not None else "10% relative",
+        "approx": "single-parameter scaling, quadratic F, windowed",
+    }

@@ -1,13 +1,14 @@
 import numpy as np
-from bifqec.analysis.threshold_fit import (finite_size_collapse, curve_crossing,
-                                           pairwise_crossings)
+
+from bifqec.analysis.threshold_fit import curve_crossing, finite_size_collapse, pairwise_crossings
 
 
 def _synthetic(true_pc=0.01, nu=1.5, ds=(3, 5, 7), shuffle=False, seed=0):
     ps, dd, lers = [], [], []
     for d in ds:
         for p in np.linspace(0.005, 0.02, 6):
-            ps.append(p); dd.append(d)
+            ps.append(p)
+            dd.append(d)
             x = (p - true_pc) * d ** (1 / nu)
             lers.append(1 / (1 + np.exp(-(-5 + 10 * x))))
     ps, dd, lers = map(np.array, (ps, dd, lers))
@@ -39,7 +40,9 @@ def test_surface_like_rates_spanning_decades():
     ps, ds, lers, shots = [], [], [], []
     for d in (3, 5, 7, 9):
         for p in [0.003, 0.004, 0.005, 0.006, 0.007, 0.008, 0.009, 0.01, 0.012, 0.015]:
-            ps.append(p); ds.append(d); shots.append(10**6)
+            ps.append(p)
+            ds.append(d)
+            shots.append(10**6)
             lers.append(min(0.03 * (p / true_pc) ** ((d + 1) / 2), 0.5))
     fit = finite_size_collapse(ps, ds, lers, shots=shots, n_boot=20)
     assert fit["converged"]
@@ -52,8 +55,8 @@ def test_surface_like_rates_spanning_decades():
 
 def test_curve_crossing_unsorted():
     ps = [0.02, 0.005, 0.01]
-    a = [0.2, 0.01, 0.05]      # d=3
-    b = [0.3, 0.001, 0.05]     # d=5, crosses d=3 at p=0.01
+    a = [0.2, 0.01, 0.05]  # d=3
+    b = [0.3, 0.001, 0.05]  # d=5, crosses d=3 at p=0.01
     assert abs(curve_crossing(ps, a, b) - 0.01) < 1e-12
 
 

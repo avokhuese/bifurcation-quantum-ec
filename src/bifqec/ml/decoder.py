@@ -10,12 +10,15 @@ prior: every checkpoint predicted "no logical flip" for every shot.  Training is
 now minibatched with early stopping, and evaluation reports the logical error
 rate next to the MWPM and prior-only baselines.
 """
+
 from __future__ import annotations
+
 import copy
+
 import numpy as np
 import stim
 import torch
-import torch.nn as nn
+from torch import nn
 
 
 def round_index_map(circuit: stim.Circuit) -> np.ndarray:
@@ -29,7 +32,7 @@ def round_index_map(circuit: stim.Circuit) -> np.ndarray:
     idx = -np.ones((len(ts), width), dtype=np.int64)
     for r, t in enumerate(ts):
         v = sorted(by_t[t])
-        idx[r, :len(v)] = v
+        idx[r, : len(v)] = v
     return idx
 
 
@@ -43,8 +46,7 @@ class GRUDecoder(nn.Module):
     def __init__(self, n_features: int, hidden: int = 128, layers: int = 2):
         super().__init__()
         self.rnn = nn.GRU(n_features, hidden, layers, batch_first=True)
-        self.head = nn.Sequential(nn.Linear(hidden, hidden), nn.ReLU(),
-                                  nn.Linear(hidden, 1))
+        self.head = nn.Sequential(nn.Linear(hidden, hidden), nn.ReLU(), nn.Linear(hidden, 1))
 
     def forward(self, x):  # x: (B, rounds, features)
         out, _ = self.rnn(x)
@@ -56,13 +58,25 @@ def predict_logits(model, X, device="cpu", batch=8192):
     model.eval()
     out = []
     for i in range(0, len(X), batch):
-        xb = torch.as_tensor(X[i:i + batch], dtype=torch.float32, device=device)
+        xb = torch.as_tensor(X[i : i + batch], dtype=torch.float32, device=device)
         out.append(model(xb).float().cpu())
     return torch.cat(out).numpy()
 
 
-def train_decoder(model, Xtr, ytr, Xva, yva, epochs=30, lr=1e-3, device="cpu",
-                  batch=1024, patience=5, seed=0, weight_decay=1e-4):
+def train_decoder(
+    model,
+    Xtr,
+    ytr,
+    Xva,
+    yva,
+    epochs=30,
+    lr=1e-3,
+    device="cpu",
+    batch=1024,
+    patience=5,
+    seed=0,
+    weight_decay=1e-4,
+):
     """Minibatch AdamW with early stopping on validation BCE.
 
     Restores the best-validation weights.  Returns per-epoch history.
@@ -81,7 +95,7 @@ def train_decoder(model, Xtr, ytr, Xva, yva, epochs=30, lr=1e-3, device="cpu",
         perm = torch.randperm(len(Xtr), generator=gen).to(device)
         tot = 0.0
         for i in range(0, len(Xtr), batch):
-            j = perm[i:i + batch]
+            j = perm[i : i + batch]
             opt.zero_grad()
             loss = lossf(model(Xtr[j]), ytr[j])
             loss.backward()
@@ -92,8 +106,15 @@ def train_decoder(model, Xtr, ytr, Xva, yva, epochs=30, lr=1e-3, device="cpu",
         vl = lossf(logits, yva_t).item()
         vacc_err = float(((logits > 0).float() != yva_t).float().mean())
         sched.step(vl)
-        hist.append({"epoch": ep, "train": tot / len(Xtr), "val": vl, "val_ler": vacc_err,
-                     "lr": opt.param_groups[0]["lr"]})
+        hist.append(
+            {
+                "epoch": ep,
+                "train": tot / len(Xtr),
+                "val": vl,
+                "val_ler": vacc_err,
+                "lr": opt.param_groups[0]["lr"],
+            }
+        )
         if vl < best - 1e-5:
             best, best_state, bad = vl, copy.deepcopy(model.state_dict()), 0
         else:

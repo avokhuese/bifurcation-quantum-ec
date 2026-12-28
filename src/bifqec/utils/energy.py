@@ -1,6 +1,10 @@
 from __future__ import annotations
-import contextlib, time
+
+import contextlib
+import time
+
 from codecarbon import EmissionsTracker
+
 from .io import save_json
 
 

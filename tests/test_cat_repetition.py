@@ -1,8 +1,7 @@
-import numpy as np
 import pytest
 import stim
-from bifqec.codes.cat_repetition import (phase_flip_repetition_circuit,
-                                         bit_flip_logical_error)
+
+from bifqec.codes.cat_repetition import bit_flip_logical_error, phase_flip_repetition_circuit
 
 
 def test_noiseless_detectors_and_observable_deterministic():

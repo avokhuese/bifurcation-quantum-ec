@@ -1,9 +1,13 @@
 """Minimal pseudo-arclength continuation (own implementation)."""
+
 from __future__ import annotations
+
 import numpy as np
 
-def pseudo_arclength(F, x0: np.ndarray, p0: float, dp: float = 1e-3,
-                     n_steps: int = 200, tol: float = 1e-9) -> dict:
+
+def pseudo_arclength(
+    F, x0: np.ndarray, p0: float, dp: float = 1e-3, n_steps: int = 200, tol: float = 1e-9
+) -> dict:
     """Trace F(x,p)=0 from (x0,p0).  Approximate: Euler predictor + Newton corrector."""
     xs, ps = [x0.copy()], [p0]
     x, p = x0.copy(), p0
@@ -30,13 +34,17 @@ def pseudo_arclength(F, x0: np.ndarray, p0: float, dp: float = 1e-3,
                 break
             x_pred = x_pred + dx
         x, p = x_pred, p_pred
-        xs.append(x.copy()); ps.append(p)
+        xs.append(x.copy())
+        ps.append(p)
     return {"x": np.array(xs), "p": np.array(ps)}
 
+
 def _jac_x(F, x, p, h=1e-7):
-    n = len(x); J = np.zeros((n, n))
+    n = len(x)
+    J = np.zeros((n, n))
     f0 = F(x, p)
     for i in range(n):
-        xp = x.copy(); xp[i] += h
+        xp = x.copy()
+        xp[i] += h
         J[:, i] = (F(xp, p) - f0) / h
     return J

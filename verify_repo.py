@@ -1,7 +1,12 @@
 """Gate for phase 9: every README figure/number must trace to results/."""
-import pathlib, re, sys
+
+import pathlib
+import re
+import sys
+
 ROOT = pathlib.Path(__file__).parent
 RESULTS = ROOT / "results"
+
 
 def main() -> int:
     readme = (ROOT / "README.md").read_text()
@@ -17,6 +22,7 @@ def main() -> int:
         return 1
     print("verify_repo: OK — all README artefacts exist in results/")
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())

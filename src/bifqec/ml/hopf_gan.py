@@ -6,10 +6,13 @@ complex-pair real-part crossings studied as a function of a Hopf-like
 hyperparameter.  A GAN equilibrium is a saddle, not an attractor; crossings are
 Hopf-*like*, not a classical Hopf bifurcation of a vector field.
 """
+
 from __future__ import annotations
+
 import numpy as np
 import torch
-import torch.nn as nn
+from torch import nn
+
 
 class HopfGenerator(nn.Module):
     def __init__(self, latent=4, hidden=64, mu=0.1, omega=1.0):
@@ -20,13 +23,20 @@ class HopfGenerator(nn.Module):
         self.out = nn.Linear(hidden, 1)
 
     def step(self, h, z):
-        r2 = (z ** 2).sum(-1, keepdim=True)
-        dz = torch.cat([self.mu * z[:, :1] - self.omega * z[:, 1:2] - z[:, :1] * r2,
-                        self.omega * z[:, :1] + self.mu * z[:, 1:2] - z[:, 1:2] * r2], -1)
+        r2 = (z**2).sum(-1, keepdim=True)
+        dz = torch.cat(
+            [
+                self.mu * z[:, :1] - self.omega * z[:, 1:2] - z[:, :1] * r2,
+                self.omega * z[:, :1] + self.mu * z[:, 1:2] - z[:, 1:2] * r2,
+            ],
+            -1,
+        )
         return dz
 
     def forward(self, z0, T):
-        h = torch.tanh(self.embed(z0)); z = z0; traj = []
+        h = torch.tanh(self.embed(z0))
+        z = z0
+        traj = []
         for _ in range(T):
             dz = self.step(h, z)
             z = z + 0.05 * dz
@@ -34,14 +44,15 @@ class HopfGenerator(nn.Module):
             traj.append(self.out(h))
         return torch.stack(traj, 1)
 
+
 class Discriminator(nn.Module):
     def __init__(self, hidden=64):
         super().__init__()
-        self.net = nn.Sequential(nn.Linear(1, hidden), nn.LeakyReLU(0.2),
-                                 nn.Linear(hidden, 1))
+        self.net = nn.Sequential(nn.Linear(1, hidden), nn.LeakyReLU(0.2), nn.Linear(hidden, 1))
 
     def forward(self, x):
         return self.net(x)
+
 
 def game_jacobian_eigs(gen, disc, z0, T, eps=1e-5):
     """APPROXIMATE Arnoldi on the simultaneous-gradient Jacobian.
@@ -52,9 +63,12 @@ def game_jacobian_eigs(gen, disc, z0, T, eps=1e-5):
     if n > 5000:
         return np.array([])  # too large; use a reduced projection
     J = np.zeros((n, n))
+
     def loss_vec():
-        fake = gen(z0, T); real = torch.randn_like(fake)
+        fake = gen(z0, T)
+        real = torch.randn_like(fake)
         return torch.cat([disc(fake).mean().reshape(1), disc(real).mean().reshape(1)])
+
     base = loss_vec().detach().numpy()
     for i, p in enumerate(params):
         for j in range(p.numel()):

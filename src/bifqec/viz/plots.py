@@ -1,8 +1,13 @@
 from __future__ import annotations
-import argparse, json
+
+import argparse
+import json
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
 from ..utils.io import results_path
 from .palette import PALETTE
 
@@ -29,11 +34,17 @@ def plot_spectral_gap():
         return
     fig, ax = plt.subplots(figsize=(5, 3.5))
     for i, (k2, rows) in enumerate(d["gap_vs_kappa1"].items()):
-        ax.plot([r["kappa1"] for r in rows], [r["gap"] for r in rows],
-                "o-", color=PALETTE[i % len(PALETTE)], label=f"$\\kappa_2$={k2}")
+        ax.plot(
+            [r["kappa1"] for r in rows],
+            [r["gap"] for r in rows],
+            "o-",
+            color=PALETTE[i % len(PALETTE)],
+            label=f"$\\kappa_2$={k2}",
+        )
     ax.set_xlabel(r"$\kappa_1/\kappa_2$")
     ax.set_ylabel("spectral gap")
-    ax.set_xscale("log"); ax.set_yscale("log")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
     _save(fig, "fig_spectral_gap")
@@ -46,8 +57,13 @@ def plot_threshold():
     fig, ax = plt.subplots(figsize=(5, 3.5))
     for i, (dist, rows) in enumerate(sorted(d["ler_vs_p"].items(), key=lambda kv: int(kv[0]))):
         rows = sorted(rows, key=lambda r: r["p"])
-        ax.plot([r["p"] for r in rows], [r["ler"] for r in rows],
-                "o-", color=PALETTE[i % len(PALETTE)], label=f"d={dist}")
+        ax.plot(
+            [r["p"] for r in rows],
+            [r["ler"] for r in rows],
+            "o-",
+            color=PALETTE[i % len(PALETTE)],
+            label=f"d={dist}",
+        )
     fit = d.get("fit") or {}
     pc = fit.get("p_c")
     if pc is not None and pc == pc and fit.get("converged", True):
@@ -60,8 +76,10 @@ def plot_threshold():
             ax.axvspan(rng[0], rng[1], color="k", alpha=0.06, label="systematic range")
     ax.set_xlabel("physical error rate p")
     ax.set_ylabel("logical error rate (per shot)")
-    ax.set_xscale("log"); ax.set_yscale("log")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
     from matplotlib.ticker import FixedLocator, NullFormatter, PercentFormatter
+
     ax.xaxis.set_major_locator(FixedLocator([0.003, 0.005, 0.01, 0.02]))
     ax.xaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=1))
     ax.xaxis.set_minor_formatter(NullFormatter())

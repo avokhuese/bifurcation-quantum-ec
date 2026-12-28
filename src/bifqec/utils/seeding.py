@@ -1,9 +1,15 @@
-import random, numpy as np
+import random
+
+import numpy as np
+
 
 def seed_all(seed: int) -> None:
-    random.seed(seed); np.random.seed(seed)
+    random.seed(seed)
+    np.random.seed(seed)
     try:
         import torch
-        torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+
+        torch.manual_seed(seed)
+        torch.cuda.manual_seed_all(seed)
     except ImportError:
         pass

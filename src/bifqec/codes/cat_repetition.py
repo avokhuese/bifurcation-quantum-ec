@@ -18,7 +18,9 @@ Noise model (APPROXIMATE, phase-flip only, inside the Stim circuit):
 Bit flips are not simulated in Stim: they are undetectable by this code and
 their contribution is computed exactly by ``bit_flip_logical_error``.
 """
+
 from __future__ import annotations
+
 import stim
 
 
@@ -37,9 +39,11 @@ def phase_flip_repetition_circuit(distance: int, rounds: int, p: float) -> stim.
     for r in range(rounds):
         c.append("Z_ERROR", data, p)
         for i, a in enumerate(anc):
-            c.append("CX", [a, data[i]]); c.append("Z_ERROR", [a, data[i]], p)
+            c.append("CX", [a, data[i]])
+            c.append("Z_ERROR", [a, data[i]], p)
         for i, a in enumerate(anc):
-            c.append("CX", [a, data[i + 1]]); c.append("Z_ERROR", [a, data[i + 1]], p)
+            c.append("CX", [a, data[i + 1]])
+            c.append("Z_ERROR", [a, data[i + 1]], p)
         c.append("MRX", anc, p)
         cur = list(range(n_meas, n_meas + len(anc)))
         n_meas += len(anc)
@@ -54,15 +58,22 @@ def phase_flip_repetition_circuit(distance: int, rounds: int, p: float) -> stim.
     dm = list(range(n_meas, n_meas + d))
     n_meas += d
     for k in range(d - 1):
-        c.append("DETECTOR", [stim.target_rec(dm[k] - n_meas),
-                              stim.target_rec(dm[k + 1] - n_meas),
-                              stim.target_rec(prev[k] - n_meas)], [k, rounds])
+        c.append(
+            "DETECTOR",
+            [
+                stim.target_rec(dm[k] - n_meas),
+                stim.target_rec(dm[k + 1] - n_meas),
+                stim.target_rec(prev[k] - n_meas),
+            ],
+            [k, rounds],
+        )
     c.append("OBSERVABLE_INCLUDE", [stim.target_rec(dm[0] - n_meas)], 0)
     return c
 
 
-def bit_flip_logical_error(distance: int, rounds: int, p_bit: float,
-                           ops_per_round: int = 3) -> float:
+def bit_flip_logical_error(
+    distance: int, rounds: int, p_bit: float, ops_per_round: int = 3
+) -> float:
     """EXACT within the model: probability of an odd number of bit flips.
 
     The logical Z of the phase-flip code is Z_1...Z_d, so *any* single data
@@ -74,8 +85,9 @@ def bit_flip_logical_error(distance: int, rounds: int, p_bit: float,
     return 0.5 * (1.0 - (1.0 - 2.0 * p_bit) ** n)
 
 
-def biased_repetition_circuit(distance: int, rounds: int,
-                              p_bit: float, p_phase: float) -> stim.Circuit:
+def biased_repetition_circuit(
+    distance: int, rounds: int, p_bit: float, p_phase: float
+) -> stim.Circuit:
     """Deprecated alias kept for old callers.  ``p_bit`` is ignored; see
     ``bit_flip_logical_error``."""
     return phase_flip_repetition_circuit(distance, rounds, p_phase)
