@@ -85,7 +85,11 @@ error source grows a little, how much threshold do I lose?}
 Mapping decoding to disordered statistical-mechanics models identifies the
 threshold with a phase transition~\cite{dennis2002topological,wang2003confinement,chubb2021statistical}.
 This motivates borrowing the language of bifurcation
-theory~\cite{kuznetsov2004elements,golubitsky1985singularities}: the reference
+theory~\cite{kuznetsov2004elements,golubitsky1985singularities}, which has
+also proved useful in machine learning: embedding Hopf normal-form dynamics in
+a generator's latent space gives explicit control over the emergence,
+amplitude and frequency of oscillations in generated time
+series~\cite{victor2026obgan,victor2026hopfgan}. Here the reference
 threshold is an organising center in noise space, and additional noise sources
 are unfolding parameters that deform the critical surface. We do not derive
 the unfolding analytically. Instead we measure its leading coefficients along
@@ -458,6 +462,11 @@ after the last measurement, applied to qubits that were not spatial neighbours.
 
 %==========================================================================
 \section{Learned Components}\label{sec:ml}
+This study grew out of work on generative models with bifurcation-structured
+latent dynamics~\cite{victor2026obgan,victor2026hopfgan}. Here we use two
+simpler learned components: a surrogate for the threshold curve and a neural
+decoder.
+
 \subsection{Threshold surrogate}
 Only seven leakage-axis thresholds were measured directly, too few to learn
 $\pc(r)$ itself. We therefore train a deep ensemble~\cite{lakshminarayanan2017simple}
