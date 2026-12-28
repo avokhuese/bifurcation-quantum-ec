@@ -62,3 +62,19 @@ direct thresholds. The ensemble's member spread underestimates the error
 The one-axis unfolding p_c(r) = c0 + c1 r + c2 r^2 is fitted to the direct
 thresholds (`fit_threshold_curve`): dp_c/dr = -3.4 +/- 0.5 % without LRUs,
 -1.7 +/- 0.1 % with.
+
+## M8. Measurement-error and correlated-noise axes (APPROXIMATE: MWPM, d <= 11)
+`scripts/14` scales one extra noise source with the uniform circuit noise p:
+measurement flips p_meas = eta·p, or two-qubit depolarising noise
+DEPOLARIZE2(lambda·p) on every nearest-neighbour data pair before every
+measurement layer (`bifqec.noise.correlated`). Rounds = d, d = 3-11, fitted
+as in M4. Pair errors cut the fault distance from d to (d+1)/2 (verified with
+Stim's undetectable-logical search), so the headline fit uses d >= 5 (fault
+distance >= 3) for every setting; the all-distance fit is reported alongside
+and differs by 0.02-0.03 percentage points, our systematic uncertainty.
+Decoders: MWPM from the true circuit ("aware") or from the uncorrelated
+circuit ("unaware"). All matching graphs are built with
+`bifqec.codes.decoding.matching_dem`, which merges mechanisms with equal
+detectors and keeps the most probable logical label. PyMatching otherwise keeps
+the last label it reads; with pair errors at d = 3 that mislabelled 2 boundary
+edges and doubled the aware decoder's logical error rate.

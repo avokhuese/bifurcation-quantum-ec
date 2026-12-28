@@ -41,3 +41,11 @@ surrogate:
   epochs: 3000
   lr: 0.003
   r_grid_max: 0.25
+noise_axes:
+  distances: [3, 5, 7, 9, 11]   # pair errors halve the fault distance: d <= 7 is too small
+  p_grid: [0.002, 0.003, 0.004, 0.005, 0.006, 0.007, 0.008, 0.009, 0.01, 0.012]
+  meas_ratios: [0.5, 1.0, 2.0, 4.0]    # p_meas = eta * p
+  corr_ratios: [0.0, 0.1, 0.25, 0.5]   # p_corr = lambda * p, DEPOLARIZE2 per NN data pair per round
+  shots: 100000
+  max_errors: 5000
+  workers: 8

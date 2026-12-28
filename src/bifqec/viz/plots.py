@@ -171,6 +171,48 @@ def plot_surrogate():
     _save(fig, "fig_surrogate_threshold")
 
 
+def plot_noise_axes():
+    d = _load("noise_axes_threshold.json")
+    if d is None:
+        return
+    fig, axes = plt.subplots(1, 2, figsize=(8, 3.3), sharey=True)
+    panels = [
+        ("measurement", [("aware", "MWPM", 0)], r"measurement ratio $p_{\mathrm{meas}}/p$"),
+        (
+            "correlated",
+            [("aware", "correlation-aware MWPM", 0), ("unaware", "correlation-unaware MWPM", 1)],
+            r"pair-error ratio $p_{\mathrm{corr}}/p$",
+        ),
+    ]
+    for ax, (axis, series, xlabel) in zip(axes, panels, strict=True):
+        for dec, label, ci in series:
+            cs = sorted(
+                (
+                    c
+                    for c in d["curves"]
+                    if c["axis"] == axis
+                    and (c["decoder"] == dec or c["ratio"] == 0.0)
+                    and c["fit"].get("converged")
+                ),
+                key=lambda c: c["ratio"],
+            )
+            if not cs:
+                continue
+            x = [c["ratio"] for c in cs]
+            y = [100 * c["fit"]["p_c"] for c in cs]
+            lo = [100 * (c["fit"]["p_c"] - c["fit"]["p_c_ci"][0]) for c in cs]
+            hi = [100 * (c["fit"]["p_c_ci"][1] - c["fit"]["p_c"]) for c in cs]
+            ax.errorbar(x, y, yerr=[lo, hi], fmt="o-", capsize=3, color=PALETTE[ci], label=label)
+            ax.plot(x, [100 * c["fit_all_d"]["p_c"] for c in cs], ":", color=PALETTE[ci], lw=1)
+        ax.plot([], [], ":", color="0.4", lw=1, label="all-distance fit (d = 3-11)")
+        ax.set_xlabel(xlabel)
+        ax.legend(frameon=False, fontsize=7)
+    axes[0].set_ylabel(r"threshold $p_c$ (%), $d \geq 5$ fit")
+    axes[0].set_ylim(0, None)
+    fig.tight_layout()
+    _save(fig, "fig_noise_axes_threshold")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="render all available figures")
@@ -179,6 +221,7 @@ def main(argv=None):
     plot_threshold()
     plot_leakage()
     plot_surrogate()
+    plot_noise_axes()
 
 
 if __name__ == "__main__":

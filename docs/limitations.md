@@ -40,5 +40,14 @@
    is a continuous curve with a cross-validated error, not extra accuracy. Its
    accuracy is limited by having four leakage ratios and d <= 7: logit-LER
    errors at d = 9, 11 are 10x those at d <= 7. Its ensemble spread is not
-   calibrated (see M7). It covers one noise axis; the correlated-noise and
-   measurement-error axes of the proposal have no threshold data yet.
+   calibrated (see M7). It is trained on the leakage axis only; the
+   measurement and correlated axes (M8) are not in its training data.
+10. **Measurement and correlated axes.** One correlated-noise model only
+    (isotropic two-qubit depolarising on nearest-neighbour data pairs, once
+    per round); ancilla crosstalk, longer-range and temporally correlated noise
+    are not modelled. The "aware" decoder is still MWPM on a graph: it weights
+    pair errors correctly but cannot use their correlations, so the gap to
+    the unaware decoder is a lower bound on what correlation-aware decoding
+    (e.g. correlated matching or belief-matching) could recover. Before
+    2026-12-28, `correlated_noise.json` came from errors appended after the
+    final measurement and showed only sampling noise.

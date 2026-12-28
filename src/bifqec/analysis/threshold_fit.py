@@ -30,19 +30,21 @@ def _sorted(ps, *ys):
 
 
 def curve_crossing(ps, d1_lers, d2_lers):
-    """p where the d1 and d2 curves cross, interpolated in log(LER).
+    """p where the d1 < d2 curves cross from below to above threshold.
 
-    The inputs need not be sorted (sinter returns results in arbitrary order).
-    Returns the first sign change of d1 - d2 going up in p, or NaN if none.
+    Interpolated in log(LER); inputs need not be sorted (sinter returns results
+    in arbitrary order).  Below threshold the larger code has the lower LER
+    (log d1 - log d2 > 0); only a transition from that to the reverse is a
+    threshold crossing.  Sign changes the other way, which statistical noise
+    produces where both LERs are tiny, are ignored (they previously gave a
+    spurious d9-d11 "crossing" at the bottom of the p grid).  NaN if none.
     """
     ps, a, b = _sorted(ps, d1_lers, d2_lers)
     ok = (a > 0) & (b > 0)
     ps, a, b = ps[ok], np.log(a[ok]), np.log(b[ok])
     diff = a - b
     for i in range(len(diff) - 1):
-        if diff[i] == 0:
-            return float(ps[i])
-        if diff[i] * diff[i + 1] < 0:
+        if diff[i] > 0 and diff[i + 1] <= 0:
             t = diff[i] / (diff[i] - diff[i + 1])
             return float(ps[i] + t * (ps[i + 1] - ps[i]))
     return float("nan")

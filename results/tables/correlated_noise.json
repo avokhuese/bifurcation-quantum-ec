@@ -1,64 +1,175 @@
 {
+  "p": 0.004,
+  "rounds": "d",
+  "model": "DEPOLARIZE2(lambda * p) on nearest-neighbour data pairs per round",
   "rows": [
     {
       "d": 3,
-      "lambda": 0.2,
-      "ler": 0.013
+      "lambda": 0.0,
+      "decoder": "aware",
+      "ler": 0.00808,
+      "errors": 1616,
+      "shots": 200000
     },
     {
       "d": 3,
       "lambda": 0.1,
-      "ler": 0.01045
+      "decoder": "aware",
+      "ler": 0.010689260117763034,
+      "errors": 2006,
+      "shots": 187665
     },
     {
       "d": 3,
-      "lambda": 0.0,
-      "ler": 0.011
+      "lambda": 0.1,
+      "decoder": "unaware",
+      "ler": 0.010938666114648988,
+      "errors": 2008,
+      "shots": 183569
     },
     {
       "d": 3,
-      "lambda": 0.05,
-      "ler": 0.0125
+      "lambda": 0.25,
+      "decoder": "aware",
+      "ler": 0.016178519371542233,
+      "errors": 2009,
+      "shots": 124177
+    },
+    {
+      "d": 3,
+      "lambda": 0.25,
+      "decoder": "unaware",
+      "ler": 0.015177269602399353,
+      "errors": 2009,
+      "shots": 132369
+    },
+    {
+      "d": 3,
+      "lambda": 0.5,
+      "decoder": "aware",
+      "ler": 0.023293814970621978,
+      "errors": 2010,
+      "shots": 86289
+    },
+    {
+      "d": 3,
+      "lambda": 0.5,
+      "decoder": "unaware",
+      "ler": 0.02330540393329393,
+      "errors": 2011,
+      "shots": 86289
     },
     {
       "d": 5,
       "lambda": 0.0,
-      "ler": 0.0051
+      "decoder": "aware",
+      "ler": 0.00455,
+      "errors": 910,
+      "shots": 200000
     },
     {
       "d": 5,
       "lambda": 0.1,
-      "ler": 0.0048
+      "decoder": "aware",
+      "ler": 0.00701,
+      "errors": 1402,
+      "shots": 200000
     },
     {
       "d": 5,
-      "lambda": 0.05,
-      "ler": 0.0047
+      "lambda": 0.1,
+      "decoder": "unaware",
+      "ler": 0.00688,
+      "errors": 1376,
+      "shots": 200000
     },
     {
       "d": 5,
-      "lambda": 0.2,
-      "ler": 0.0046
+      "lambda": 0.25,
+      "decoder": "aware",
+      "ler": 0.011624735207916195,
+      "errors": 2003,
+      "shots": 172305
+    },
+    {
+      "d": 5,
+      "lambda": 0.25,
+      "decoder": "unaware",
+      "ler": 0.012054573576230283,
+      "errors": 2003,
+      "shots": 166161
+    },
+    {
+      "d": 5,
+      "lambda": 0.5,
+      "decoder": "aware",
+      "ler": 0.019965217391304347,
+      "errors": 2009,
+      "shots": 100625
+    },
+    {
+      "d": 5,
+      "lambda": 0.5,
+      "decoder": "unaware",
+      "ler": 0.0215714178713205,
+      "errors": 2016,
+      "shots": 93457
     },
     {
       "d": 7,
       "lambda": 0.0,
-      "ler": 0.00235
-    },
-    {
-      "d": 7,
-      "lambda": 0.05,
-      "ler": 0.00175
+      "decoder": "aware",
+      "ler": 0.00219,
+      "errors": 438,
+      "shots": 200000
     },
     {
       "d": 7,
       "lambda": 0.1,
-      "ler": 0.0019
+      "decoder": "aware",
+      "ler": 0.003915,
+      "errors": 783,
+      "shots": 200000
     },
     {
       "d": 7,
-      "lambda": 0.2,
-      "ler": 0.0016
+      "lambda": 0.1,
+      "decoder": "unaware",
+      "ler": 0.003825,
+      "errors": 765,
+      "shots": 200000
+    },
+    {
+      "d": 7,
+      "lambda": 0.25,
+      "decoder": "aware",
+      "ler": 0.007,
+      "errors": 1400,
+      "shots": 200000
+    },
+    {
+      "d": 7,
+      "lambda": 0.25,
+      "decoder": "unaware",
+      "ler": 0.008785,
+      "errors": 1757,
+      "shots": 200000
+    },
+    {
+      "d": 7,
+      "lambda": 0.5,
+      "decoder": "aware",
+      "ler": 0.013408309826190857,
+      "errors": 2177,
+      "shots": 162362
+    },
+    {
+      "d": 7,
+      "lambda": 0.5,
+      "decoder": "unaware",
+      "ler": 0.01763255132222193,
+      "errors": 2009,
+      "shots": 113937
     }
   ]
 }
