@@ -35,3 +35,9 @@ leakage:
   reset_removes_leakage: true
   shots: 100000
   workers: 8
+surrogate:
+  members: 5
+  hidden: 64
+  epochs: 3000
+  lr: 0.003
+  r_grid_max: 0.25

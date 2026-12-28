@@ -35,3 +35,10 @@
    thresholds). Thresholds in `leakage_threshold.json` use d <= 7; for strong
    leakage without LRUs the d3-d5 and d5-d7 crossings drift downward, so p_c may
    fall further at larger d.
+9. **Threshold surrogate.** It interpolates p_c(r) no better than a
+   quadratic through the direct thresholds (5.1% vs 4.2% RMS error); its value
+   is a continuous curve with a cross-validated error, not extra accuracy. Its
+   accuracy is limited by having four leakage ratios and d <= 7: logit-LER
+   errors at d = 9, 11 are 10x those at d <= 7. Its ensemble spread is not
+   calibrated (see M7). It covers one noise axis; the correlated-noise and
+   measurement-error axes of the proposal have no threshold data yet.

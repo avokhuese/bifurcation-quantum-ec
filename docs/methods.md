@@ -46,3 +46,19 @@ leakage. With p_leak = 0 the simulation reproduces Stim's sampler (tested).
 `scripts/13` sets p_leak = r·p and fits p_c(r) as in M4, with and without LRUs:
 each r is a ray through the (p, p_leak) plane, so p_c(r) traces the threshold
 boundary in that plane.
+
+## M7. Threshold surrogate (APPROXIMATE: learned interpolant, d <= 7)
+Only seven thresholds have been fitted directly, too few to learn p_c itself.
+`scripts/10` instead trains a deep ensemble (5 heteroscedastic MLPs, each on its
+own Gaussian NLL) on the 210 measured logical error rates of `scripts/13`:
+inputs (log10 p, d, r = p_leak/p, LRU), target logit LER with its binomial
+variance as known noise. Points at r = 0 are duplicated with LRU on, since an
+LRU is a no-op without leakage. p_c(r) is extracted from the predicted curves
+with the windowed fit of M4. Validated by leaving out each leakage ratio
+entirely: threshold RMS relative error 5.1% in interpolation and 19% in
+extrapolation (r = 0.2), against 4.2% for a quadratic through the held-in
+direct thresholds. The ensemble's member spread underestimates the error
+13-20x, so reported p_c uncertainties use the cross-validated error instead.
+The one-axis unfolding p_c(r) = c0 + c1 r + c2 r^2 is fitted to the direct
+thresholds (`fit_threshold_curve`): dp_c/dr = -3.4 +/- 0.5 % without LRUs,
+-1.7 +/- 0.1 % with.

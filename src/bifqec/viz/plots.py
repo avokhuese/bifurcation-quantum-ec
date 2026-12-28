@@ -123,6 +123,54 @@ def plot_leakage():
     _save(fig, "fig_leakage_threshold")
 
 
+def plot_surrogate():
+    d = _load("surrogate_metrics.json")
+    lk = _load("leakage_threshold.json")
+    if d is None or lk is None or "p_c_curve" not in d:
+        return
+    fig, ax = plt.subplots(figsize=(5, 3.5))
+    for i, lru in enumerate((False, True)):
+        rows = [x for x in d["p_c_curve"][f"lru={lru}"] if x["p_c"] == x["p_c"]]
+        r = [x["r"] for x in rows]
+        pc = [100 * x["p_c"] for x in rows]
+        err = [100 * x["p_c_err"] for x in rows]
+        label = "data LRU each round" if lru else "no data LRU"
+        ax.plot(r, pc, "-", color=PALETTE[i], label=f"surrogate, {label}")
+        ax.fill_between(
+            r,
+            [a - b for a, b in zip(pc, err, strict=True)],
+            [a + b for a, b in zip(pc, err, strict=True)],
+            color=PALETTE[i],
+            alpha=0.15,
+            lw=0,
+        )
+        pts = sorted(
+            (c for c in lk["curves"] if c["data_lru"] == lru or c["ratio"] == 0.0),
+            key=lambda c: c["ratio"],
+        )
+        ax.errorbar(
+            [c["ratio"] for c in pts],
+            [100 * c["fit"]["p_c"] for c in pts],
+            yerr=[
+                [100 * (c["fit"]["p_c"] - c["fit"]["p_c_ci"][0]) for c in pts],
+                [100 * (c["fit"]["p_c_ci"][1] - c["fit"]["p_c"]) for c in pts],
+            ],
+            fmt="o",
+            capsize=3,
+            color=PALETTE[i],
+        )
+    r_max = max(c["ratio"] for c in lk["curves"])
+    r_end = max(x["r"] for x in d["p_c_curve"]["lru=False"])
+    ax.axvspan(r_max, r_end, color="k", alpha=0.06, lw=0, label="extrapolation")
+    ax.set_xlim(-0.01, r_end + 0.01)
+    ax.set_xlabel(r"leakage ratio $p_{\mathrm{leak}}/p$")
+    ax.set_ylabel(r"threshold $p_c$ (%)")
+    ax.set_ylim(bottom=0)
+    ax.legend(frameon=False, fontsize=7)
+    fig.tight_layout()
+    _save(fig, "fig_surrogate_threshold")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="render all available figures")
@@ -130,6 +178,7 @@ def main(argv=None):
     plot_spectral_gap()
     plot_threshold()
     plot_leakage()
+    plot_surrogate()
 
 
 if __name__ == "__main__":
